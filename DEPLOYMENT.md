@@ -8,7 +8,7 @@ Run production builds for both backend and frontend:
 npm run build
 ```
 
-This compiles `server/src` to `server/dist/` and bundles `client/src` into `client/dist/`.
+This typechecks `server/src` and bundles `client/src` into `client/dist/`. (For standalone Node.js hosting, run `npm run compile:server` first to emit `server/dist/`.)
 
 ## Environment Checklist for Production
 

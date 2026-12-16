@@ -106,9 +106,9 @@ export function createApp() {
     res.status(404).json({ error: 'API route not found' });
   });
 
-  // Serve built client bundle if available (production or local unified port 5000 preview)
+  // Serve built client bundle if available (non-Vercel single-server preview/hosting)
   const clientDist = path.resolve(process.cwd(), '../client/dist');
-  if (fs.existsSync(path.join(clientDist, 'index.html'))) {
+  if (!env.isVercel && fs.existsSync(path.join(clientDist, 'index.html'))) {
     app.use(express.static(clientDist));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(clientDist, 'index.html'));

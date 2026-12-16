@@ -2,12 +2,14 @@
   "name": "passivhaus-micro-homes-platform",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Passivhaus Micro Homes — Premium Modular Homes Architecture & Digital Platform",
   "scripts": {
     "dev": "concurrently -n API,WEB -c green,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "dev:server": "npm run dev --prefix server",
     "dev:client": "npm run dev --prefix client",
-    "build": "npm run build --prefix server && npm run build --prefix client",
+    "build": "npm run typecheck --prefix server && npm run build --prefix client",
+    "compile:server": "npm run compile --prefix server",
     "seed": "npm run seed --prefix server",
     "test": "npm run test --prefix server && npm run test --prefix client"
   },
