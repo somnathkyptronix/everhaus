@@ -1,0 +1,61 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ev-forest: #182820;
+  --ev-ivory: #F5F3EE;
+  --ev-oak: #C1AD91;
+  --ev-charcoal: #242424;
+  --ev-white: #FFFFFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    background-color: #F5F3EE;
+    color: #242424;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F3EE;
+}
+::-webkit-scrollbar-thumb {
+  background: #C1AD91;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #182820;
+}
+
+/* Reduced-motion safety */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.arch-hairline {
+  border-color: rgba(36, 36, 36, 0.14);
+}
+.arch-hairline-light {
+  border-color: rgba(245, 243, 238, 0.18);
+}
