@@ -48,8 +48,14 @@ export function setAuthCookies(res: Response, payload: AuthTokenPayload): void {
 }
 
 export function clearAuthCookies(res: Response): void {
-  res.clearCookie('passivhaus_access', { path: '/' });
-  res.clearCookie('passivhaus_refresh', { path: '/' });
+  const clearOpts = {
+    httpOnly: true,
+    secure: env.cookieSecure,
+    sameSite: env.cookieSameSite,
+    path: '/',
+  };
+  res.clearCookie('passivhaus_access', clearOpts);
+  res.clearCookie('passivhaus_refresh', clearOpts);
 }
 
 export async function optionalAuth(

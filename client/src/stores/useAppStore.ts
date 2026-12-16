@@ -44,6 +44,8 @@ const storedConsent =
   (localStorage.getItem('passivhaus_cookie_consent') as 'pending' | 'accepted' | 'essential') ||
   'pending';
 
+let authEpoch = 0;
+
 export const useAppStore = create<AppState>((set, get) => ({
   user: null,
   authChecked: false,
@@ -79,7 +81,10 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ currency });
   },
 
-  setUser: (user) => set({ user, authChecked: true }),
+  setUser: (user) => {
+    authEpoch += 1;
+    set({ user, authChecked: true });
+  },
   setMegaMenuOpen: (megaMenuOpen) => set({ megaMenuOpen }),
   setMobileMenuOpen: (mobileMenuOpen) => set({ mobileMenuOpen }),
 
@@ -134,20 +139,26 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   checkAuth: async () => {
+    const startEpoch = authEpoch;
     try {
       const data = await apiRequest<{ user: UserProfile }>('/auth/me');
-      set({ user: data.user, authChecked: true });
+      if (authEpoch === startEpoch) {
+        set({ user: data.user, authChecked: true });
+      }
     } catch {
-      set({ user: null, authChecked: true });
+      if (authEpoch === startEpoch) {
+        set({ user: null, authChecked: true });
+      }
     }
   },
 
   logout: async () => {
+    authEpoch += 1;
     try {
       await apiRequest('/auth/logout', { method: 'POST' });
     } catch {
       // Ignore
     }
-    set({ user: null });
+    set({ user: null, authChecked: true });
   },
 }));

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { apiRequest } from '../services/api';
+import { ApiError, apiRequest } from '../services/api';
 import { useAppStore } from '../stores/useAppStore';
 import { UserProfile } from '../types';
 import { SeoHead } from '../components/common/SeoHead';
@@ -24,7 +24,13 @@ export const LoginPage: React.FC = () => {
       setUser(res.user);
       navigate(res.user.roleName === 'Customer' ? '/portal' : '/admin');
     } catch (err) {
-      setError((err as Error).message || 'Invalid credentials');
+      if (err instanceof ApiError && err.status >= 500) {
+        setError(
+          'Authentication service could not connect to the database (500). If running on Vercel, add 0.0.0.0/0 in MongoDB Atlas Network Access and retry.'
+        );
+      } else {
+        setError((err as Error).message || 'Invalid credentials');
+      }
     } finally {
       setLoading(false);
     }
@@ -144,7 +150,13 @@ export const RegisterPage: React.FC = () => {
       setUser(res.user);
       navigate('/portal');
     } catch (err) {
-      setError((err as Error).message || 'Could not create account');
+      if (err instanceof ApiError && err.status >= 500) {
+        setError(
+          'Registration service could not connect to the database (500). If running on Vercel, add 0.0.0.0/0 in MongoDB Atlas Network Access and retry.'
+        );
+      } else {
+        setError((err as Error).message || 'Could not create account');
+      }
     } finally {
       setLoading(false);
     }
