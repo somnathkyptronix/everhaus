@@ -6,8 +6,8 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="pt-28 pb-24 bg-ivory min-h-screen">
       <SeoHead
-        title="About EVERHAUS"
-        description="EVERHAUS combines Scandinavian architectural simplicity with precision modular timber engineering. Designed for Life. Built for Tomorrow."
+        title="About Passivhaus Micro Homes"
+        description="Passivhaus Micro Homes combines Scandinavian architectural simplicity with precision modular timber engineering. Designed for Life. Built for Tomorrow."
         canonicalPath="/about"
       />
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 space-y-16">
@@ -20,13 +20,13 @@ export const AboutPage: React.FC = () => {
               A Better Way to Build. A Beautiful Way to Live.
             </h1>
             <p className="text-sm md:text-base text-charcoal/80 leading-relaxed">
-              EVERHAUS was conceived to bridge the divide between bespoke European residential architecture and the precision of modern timber manufacturing. Rather than forcing homeowners and developers through opaque, weather-exposed building sites, we focus on calm design, upfront spatial clarity, and digital transparency from first sketch to handover.
+              Passivhaus Micro Homes was conceived to bridge the divide between bespoke European residential architecture and the precision of modern timber manufacturing. Rather than forcing homeowners and developers through opaque, weather-exposed building sites, we focus on calm design, upfront spatial clarity, and digital transparency from first sketch to handover.
             </p>
           </div>
           <div className="lg:col-span-6 aspect-[16/10] overflow-hidden border border-charcoal/15">
             <img
               src="/assets/images/hero-twilight.webp"
-              alt="EVERHAUS Scandinavian modular home architecture"
+              alt="Passivhaus Micro Homes Scandinavian modular home architecture"
               className="w-full h-full object-cover"
             />
           </div>

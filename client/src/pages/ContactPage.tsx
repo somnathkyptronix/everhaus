@@ -23,7 +23,7 @@ export const ContactPage: React.FC = () => {
   const [phone, setPhone] = useState(user?.phone || '');
   const [country, setCountry] = useState(user?.country || 'United Kingdom');
   const [preferredHomeModel, setPreferredHomeModel] = useState(
-    searchParams.get('model') || 'EVERHAUS Living 60'
+    searchParams.get('model') || 'Passivhaus Micro Homes Living 60'
   );
   const [companyName, setCompanyName] = useState('');
   const [preferredDate, setPreferredDate] = useState('2026-12-28');
@@ -77,7 +77,7 @@ export const ContactPage: React.FC = () => {
     <div className="pt-28 pb-24 bg-ivory min-h-screen">
       <SeoHead
         title="Contact & Studio Consultations"
-        description="Book an architectural consultation, request a callback, request a project quotation, or reach EVERHAUS."
+        description="Book an architectural consultation, request a callback, request a project quotation, or reach Passivhaus Micro Homes."
         canonicalPath="/contact"
       />
 
@@ -96,7 +96,7 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-4 bg-forest text-ivory p-8 space-y-6">
             <div>
               <div className="text-[10px] uppercase tracking-[0.2em] text-oak mb-2">
-                EVERHAUS Architectural Studio
+                Passivhaus Micro Homes Architectural Studio
               </div>
               <p className="text-sm text-ivory/80 leading-relaxed">
                 Select your enquiry type to speak with our architectural designers, technical land team, or commercial development leads.
@@ -233,13 +233,13 @@ export const ContactPage: React.FC = () => {
                     onChange={(e) => setPreferredHomeModel(e.target.value)}
                     className="w-full border border-charcoal/20 px-4 py-3 text-sm"
                   >
-                    <option>EVERHAUS Studio 25</option>
-                    <option>EVERHAUS Compact 40</option>
-                    <option>EVERHAUS Living 60</option>
-                    <option>EVERHAUS Family 80</option>
-                    <option>EVERHAUS Signature 100</option>
-                    <option>EVERHAUS Grand 120</option>
-                    <option>EVERHAUS Bespoke</option>
+                    <option>Passivhaus Micro Homes Studio 25</option>
+                    <option>Passivhaus Micro Homes Compact 40</option>
+                    <option>Passivhaus Micro Homes Living 60</option>
+                    <option>Passivhaus Micro Homes Family 80</option>
+                    <option>Passivhaus Micro Homes Signature 100</option>
+                    <option>Passivhaus Micro Homes Grand 120</option>
+                    <option>Passivhaus Micro Homes Bespoke</option>
                   </select>
                 )}
 

@@ -42,7 +42,7 @@ export const TechnologyAndMaterialsPage: React.FC = () => {
     <div className="pt-28 pb-24 bg-ivory min-h-screen">
       <SeoHead
         title="Technology & Materials"
-        description="Explore EVERHAUS modular construction concepts including cross-laminated timber (CLT), thermally modified cladding, glazing, and factory QA."
+        description="Explore Passivhaus Micro Homes modular construction concepts including cross-laminated timber (CLT), thermally modified cladding, glazing, and factory QA."
         canonicalPath="/technology"
       />
 
@@ -55,7 +55,7 @@ export const TechnologyAndMaterialsPage: React.FC = () => {
             Precision Timber Engineering.
           </h1>
           <p className="text-sm md:text-base text-charcoal/75 leading-relaxed">
-            Below is an architectural overview of potential EVERHAUS modular systems and material assemblies. Final technical specifications are tailored and approved per project jurisdiction during engineering development.
+            Below is an architectural overview of potential Passivhaus Micro Homes modular systems and material assemblies. Final technical specifications are tailored and approved per project jurisdiction during engineering development.
           </p>
         </div>
 

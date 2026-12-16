@@ -49,7 +49,7 @@ export const WhatsIncludedPage: React.FC = () => {
     <div className="pt-28 pb-24 bg-ivory min-h-screen">
       <SeoHead
         title="What's Included — Materials, Services & Scope"
-        description="Transparent breakdown of EVERHAUS modular home inclusions, interior fit-out scope, studio documentation, and site allowances."
+        description="Transparent breakdown of Passivhaus Micro Homes modular home inclusions, interior fit-out scope, studio documentation, and site allowances."
         canonicalPath="/whats-included"
       />
 

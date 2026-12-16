@@ -235,7 +235,7 @@ router.post(
     await Promise.all([
       sendEmailNotification({
         to: parsed.data.email,
-        subject: `EVERHAUS Site Assessment Received (${referenceNumber})`,
+        subject: `Passivhaus Micro Homes Site Assessment Received (${referenceNumber})`,
         text: `Thank you ${parsed.data.fullName}. Your site assessment enquiry ${referenceNumber} for ${parsed.data.siteAddress} has been logged for architectural review.`,
         html: buildBrandedEmailHtml(
           'Site Feasibility Assessment Submitted',
@@ -415,17 +415,17 @@ router.post(
       to: parsed.data.email,
       subject:
         parsed.data.type === 'newsletter'
-          ? 'Welcome to EVERHAUS Architectural Journal'
-          : `EVERHAUS Enquiry Confirmation (${referenceNumber})`,
+          ? 'Welcome to Passivhaus Micro Homes Architectural Journal'
+          : `Passivhaus Micro Homes Enquiry Confirmation (${referenceNumber})`,
       text: `Thank you ${parsed.data.fullName}. Reference ${referenceNumber}.`,
       html: buildBrandedEmailHtml(
         parsed.data.type === 'newsletter'
-          ? 'Subscribed to EVERHAUS Journal'
-          : 'Enquiry Received by EVERHAUS',
+          ? 'Subscribed to Passivhaus Micro Homes Journal'
+          : 'Enquiry Received by Passivhaus Micro Homes',
         [
           `Dear ${parsed.data.fullName},`,
           parsed.data.type === 'newsletter'
-            ? 'Thank you for subscribing to EVERHAUS architectural stories and modular living updates.'
+            ? 'Thank you for subscribing to Passivhaus Micro Homes architectural stories and modular living updates.'
             : `We have received your ${parsed.data.type} enquiry. A specialist will review your notes and follow up promptly.`,
         ],
         referenceNumber
@@ -451,14 +451,20 @@ router.post(
   }
 );
 
-router.get('/sitemap.xml', async (_req: Request, res: Response) => {
+router.get('/sitemap.xml', async (req: Request, res: Response) => {
   const [homes, projects, posts] = await Promise.all([
     HomeModel.find({ status: 'published' }).select('slug updatedAt').lean(),
     PortfolioModel.find({ status: 'published' }).select('slug updatedAt').lean(),
     BlogPostModel.find({ status: 'published' }).select('slug updatedAt').lean(),
   ]);
 
-  const base = env.clientUrl.replace(/\/$/, '');
+  const forwardedHost = req.headers['x-forwarded-host'] || req.headers.host;
+  const proto = (req.headers['x-forwarded-proto'] as string) || req.protocol || 'https';
+  const base = process.env.CLIENT_URL
+    ? process.env.CLIENT_URL.replace(/\/$/, '')
+    : forwardedHost
+      ? `${proto}://${forwardedHost}`
+      : env.clientUrl.replace(/\/$/, '');
   const staticPaths = [
     '/',
     '/homes',

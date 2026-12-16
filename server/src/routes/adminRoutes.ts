@@ -319,7 +319,7 @@ router.post(
         orderIndex: i + 1,
         phase,
         title: phase,
-        description: `EVERHAUS milestone phase: ${phase}`,
+        description: `Passivhaus Micro Homes milestone phase: ${phase}`,
         startWeek: i * 2 + 1,
         durationWeeks: 2,
         status: i === 0 ? 'completed' : i === 1 ? 'in_progress' : 'upcoming',
@@ -460,7 +460,7 @@ router.post('/messages/reply', async (req: AuthenticatedRequest, res: Response) 
   });
   await NotificationModel.create({
     userId: parsed.data.customerId,
-    title: 'New Message from EVERHAUS Studio',
+    title: 'New Message from Passivhaus Micro Homes Studio',
     body: parsed.data.body.slice(0, 120),
     category: 'message',
     linkUrl: '/portal',

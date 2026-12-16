@@ -21,8 +21,8 @@ export function downloadConfigurationPdf(params: {
   doc.setFillColor(24, 40, 32);
   doc.rect(0, 0, 210, 36, 'F');
   doc.setTextColor(245, 243, 238);
-  doc.setFontSize(18);
-  doc.text('EVERHAUS', 18, 18);
+  doc.setFontSize(15);
+  doc.text('PASSIVHAUS MICRO HOMES', 18, 18);
   doc.setTextColor(193, 173, 145);
   doc.setFontSize(9);
   doc.text('DESIGNED FOR LIFE. BUILT FOR TOMORROW.', 18, 26);
@@ -72,5 +72,5 @@ export function downloadConfigurationPdf(params: {
     { maxWidth: 174 }
   );
 
-  doc.save(`EVERHAUS-${params.homeName.replace(/\s+/g, '-')}-Configuration.pdf`);
+  doc.save(`Passivhaus-Micro-Homes-${params.homeName.replace(/\s+/g, '-')}-Configuration.pdf`);
 }

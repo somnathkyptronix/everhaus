@@ -73,7 +73,7 @@ export const HomesPage: React.FC = () => {
     <div className="pt-28 pb-24 bg-ivory min-h-screen">
       <SeoHead
         title="Our Homes — Modular Architecture Collection"
-        description="Explore EVERHAUS Scandinavian-inspired modular homes from 25 m² compact studios to 120 m² multi-bedroom residences."
+        description="Explore Passivhaus Micro Homes Scandinavian-inspired modular homes from 25 m² compact studios to 120 m² multi-bedroom residences."
         canonicalPath="/homes"
       />
 
@@ -89,7 +89,7 @@ export const HomesPage: React.FC = () => {
             </h1>
           </div>
           <p className="max-w-xl text-sm text-charcoal/75 leading-relaxed">
-            Every EVERHAUS model represents a refined modular archetype. Dimensions, spatial configurations, and pricing shown are illustrative concepts editable by our architectural studio prior to formal quotation.
+            Every Passivhaus Micro Homes model represents a refined modular archetype. Dimensions, spatial configurations, and pricing shown are illustrative concepts editable by our architectural studio prior to formal quotation.
           </p>
         </div>
 

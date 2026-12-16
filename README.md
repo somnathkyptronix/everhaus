@@ -1,4 +1,4 @@
-# EVERHAUS — Premium Modular Homes Platform
+# Passivhaus Micro Homes — Premium Modular Homes Platform
 
 **Designed for Life. Built for Tomorrow.**
 
@@ -32,8 +32,8 @@ A full-stack modular housing web platform combining Scandinavian architectural s
 
 ## Seeded Demonstration Accounts
 
-- **Super Admin**: `admin@everhaus.example` / `ChangeMeNow!2026`
-- **Sales Manager**: `sales@everhaus.example` / `EverhausStaff!2026`
-- **Demo Client**: `claire.henderson@everhaus.example` / `EverhausClient!2026`
+- **Super Admin**: `admin@passivhausmicrohomes.example` / `ChangeMeNow!2026`
+- **Sales Manager**: `sales@passivhausmicrohomes.example` / `PassivhausStaff!2026`
+- **Demo Client**: `claire.henderson@passivhausmicrohomes.example` / `PassivhausClient!2026`
 
 > Note: All model dimensions, pricing figures, conceptual floor plans, 3D geometry, and portfolio entries in the seeded dataset are clearly marked as illustrative demonstration concepts until configured and approved via Admin Studio.

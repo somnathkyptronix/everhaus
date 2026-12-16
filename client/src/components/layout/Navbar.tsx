@@ -63,7 +63,7 @@ export const Navbar: React.FC = () => {
       >
         <div className="max-w-[1440px] mx-auto px-5 md:px-10 h-20 flex items-center justify-between gap-4">
           {/* Left: Brand */}
-          <Link to="/" aria-label="EVERHAUS Home">
+          <Link to="/" aria-label="Passivhaus Micro Homes Home">
             <BrandLogo light={useTransparent} />
           </Link>
 
@@ -229,7 +229,7 @@ export const Navbar: React.FC = () => {
                       </li>
                       <li>
                         <Link to="/bespoke" className="hover:text-oak">
-                          EVERHAUS Bespoke Architecture
+                          Passivhaus Micro Homes Bespoke Architecture
                         </Link>
                       </li>
                     </ul>

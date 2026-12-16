@@ -44,7 +44,7 @@ export const FinancePage: React.FC = () => {
         </div>
 
         <div className="bg-pure border-l-2 border-oak p-6 text-xs text-charcoal/75 leading-relaxed">
-          Regulatory Notice: Information on this page is general educational guidance only. EVERHAUS does not act as a regulated credit broker, mortgage lender, or financial adviser. Always seek independent financial advice appropriate to your jurisdiction.
+          Regulatory Notice: Information on this page is general educational guidance only. Passivhaus Micro Homes does not act as a regulated credit broker, mortgage lender, or financial adviser. Always seek independent financial advice appropriate to your jurisdiction.
         </div>
 
         <div className="flex flex-wrap gap-4">

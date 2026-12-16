@@ -75,7 +75,7 @@ export const DevelopersPage: React.FC = () => {
             Scalable Architecture for Developers &amp; Institutions.
           </h1>
           <p className="text-sm md:text-base text-charcoal/75 leading-relaxed">
-            Built around repeatable structural interfaces and factory quality assurance, EVERHAUS partners with property developers, holiday park operators, hospitality groups, housing organizations, and commercial landowners.
+            Built around repeatable structural interfaces and factory quality assurance, Passivhaus Micro Homes partners with property developers, holiday park operators, hospitality groups, housing organizations, and commercial landowners.
           </p>
         </div>
 
@@ -222,7 +222,7 @@ export const DevelopersPage: React.FC = () => {
             </div>
 
             <p className="text-[11px] text-ivory/65 leading-relaxed">
-              Disclaimer: Calculations reflect mathematical outputs from user-entered assumptions only. EVERHAUS does not guarantee investment returns, occupancy, financing terms, or offer regulated financial advice.
+              Disclaimer: Calculations reflect mathematical outputs from user-entered assumptions only. Passivhaus Micro Homes does not guarantee investment returns, occupancy, financing terms, or offer regulated financial advice.
             </p>
           </div>
         </section>

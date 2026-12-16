@@ -30,7 +30,7 @@ export const ProjectsPage: React.FC = () => {
     <div className="pt-28 pb-24 bg-ivory min-h-screen">
       <SeoHead
         title="Projects & Architectural Portfolio"
-        description="Explore EVERHAUS architectural portfolio studies across residential, bespoke, hospitality, and modular developments."
+        description="Explore Passivhaus Micro Homes architectural portfolio studies across residential, bespoke, hospitality, and modular developments."
         canonicalPath="/projects"
       />
 
@@ -45,7 +45,7 @@ export const ProjectsPage: React.FC = () => {
             </h1>
           </div>
           <p className="max-w-lg text-xs text-charcoal/70 leading-relaxed">
-            Portfolio entries below illustrate EVERHAUS demonstration concepts and generated architectural visualizations rather than completed private client homes unless explicitly designated.
+            Portfolio entries below illustrate Passivhaus Micro Homes demonstration concepts and generated architectural visualizations rather than completed private client homes unless explicitly designated.
           </p>
         </div>
 

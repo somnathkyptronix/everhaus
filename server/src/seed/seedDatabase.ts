@@ -106,12 +106,12 @@ export async function seedDatabase(forceReset = false): Promise<void> {
     });
   }
 
-  let demoCustomer = await UserModel.findOne({ email: 'claire.henderson@everhaus.example' });
+  let demoCustomer = await UserModel.findOne({ email: 'claire.henderson@passivhausmicrohomes.example' });
   if (!demoCustomer) {
     demoCustomer = await UserModel.create({
       fullName: 'Claire Henderson',
-      email: 'claire.henderson@everhaus.example',
-      passwordHash: await bcrypt.hash('EverhausClient!2026', 12),
+      email: 'claire.henderson@passivhausmicrohomes.example',
+      passwordHash: await bcrypt.hash('PassivhausClient!2026', 12),
       phone: '+44 0000 000000',
       country: 'United Kingdom',
       roleName: 'Customer',
@@ -121,12 +121,12 @@ export async function seedDatabase(forceReset = false): Promise<void> {
     });
   }
 
-  const staffDemo = await UserModel.findOne({ email: 'sales@everhaus.example' });
+  const staffDemo = await UserModel.findOne({ email: 'sales@passivhausmicrohomes.example' });
   if (!staffDemo) {
     await UserModel.create({
       fullName: 'Astrid Møller (Client Lead)',
-      email: 'sales@everhaus.example',
-      passwordHash: await bcrypt.hash('EverhausStaff!2026', 12),
+      email: 'sales@passivhausmicrohomes.example',
+      passwordHash: await bcrypt.hash('PassivhausStaff!2026', 12),
       roleName: 'Sales Manager',
       roleRef: roleMap.get('Sales Manager'),
       country: 'Denmark',
@@ -141,7 +141,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
     {
       $setOnInsert: {
         key: 'global',
-        brandName: 'EVERHAUS',
+        brandName: 'Passivhaus Micro Homes',
         tagline: 'Designed for Life. Built for Tomorrow.',
         alternativeHeadline: 'A Better Way to Build. A Beautiful Way to Live.',
         contactEmail: '',
@@ -157,7 +157,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
         enabledCurrencies: ['GBP', 'EUR', 'DKK'],
         exchangeRatesFromGBP: { GBP: 1, EUR: 1.18, DKK: 8.8 },
         seoDefaults: {
-          siteTitle: 'EVERHAUS — Premium Scandinavian Modular Homes',
+          siteTitle: 'Passivhaus Micro Homes — Premium Scandinavian Modular Homes',
           metaDescription:
             'Contemporary modular architecture, intelligent timber engineering, and sustainable living. Designed for Life. Built for Tomorrow.',
           ogImage: '/assets/images/hero-twilight.webp',
@@ -165,12 +165,12 @@ export async function seedDatabase(forceReset = false): Promise<void> {
         emailTemplates: [
           {
             key: 'site_assessment_confirmation',
-            subject: 'EVERHAUS Site Feasibility Assessment Received',
+            subject: 'Passivhaus Micro Homes Site Feasibility Assessment Received',
             introText: 'Thank you for sharing your plot details for initial architectural appraisal.',
           },
           {
             key: 'quotation_summary',
-            subject: 'Your EVERHAUS Indicative Estimate',
+            subject: 'Your Passivhaus Micro Homes Indicative Estimate',
             introText: 'Below is your indicative project configuration summary.',
           },
         ],
@@ -181,7 +181,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
             'Discover thoughtfully designed modular homes that bring contemporary architecture, intelligent construction and everyday comfort together.',
           introHeadline: 'Less Complexity. More Possibility.',
           introBody:
-            'EVERHAUS brings a more considered approach to modern living. Our modular home concept combines architectural design, efficient construction and flexible spaces designed around the way people live.',
+            'Passivhaus Micro Homes brings a more considered approach to modern living. Our modular home concept combines architectural design, efficient construction and flexible spaces designed around the way people live.',
         },
       },
     },
@@ -486,13 +486,13 @@ export async function seedDatabase(forceReset = false): Promise<void> {
   // 6. Seed Modular Homes Collection
   const homesData = [
     {
-      name: 'EVERHAUS Studio 25',
+      name: 'Passivhaus Micro Homes Studio 25',
       slug: 'studio-25',
       tagline: 'Quiet sanctuary in a compact 25 m² footprint.',
       summary:
         'An architectural single-module retreat suited to garden studios, boutique hospitality suites, or private minimalist living.',
       description:
-        'EVERHAUS Studio 25 distills Scandinavian residential craft into 25 square meters of serene volume. Anchored by panoramic triple-glazed corner apertures and a recessed oak threshold, the interior accommodates an open living-sleeping lounge, compact galley kitchen, and full architectural wetroom.',
+        'Passivhaus Micro Homes Studio 25 distills Scandinavian residential craft into 25 square meters of serene volume. Anchored by panoramic triple-glazed corner apertures and a recessed oak threshold, the interior accommodates an open living-sleeping lounge, compact galley kitchen, and full architectural wetroom.',
       category: 'Compact',
       useType: 'both',
       storeys: 1,
@@ -518,7 +518,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
       ],
     },
     {
-      name: 'EVERHAUS Compact 40',
+      name: 'Passivhaus Micro Homes Compact 40',
       slug: 'compact-40',
       tagline: 'Considered one-bedroom living for coastal or rural plots.',
       summary:
@@ -550,13 +550,13 @@ export async function seedDatabase(forceReset = false): Promise<void> {
       ],
     },
     {
-      name: 'EVERHAUS Living 60',
+      name: 'Passivhaus Micro Homes Living 60',
       slug: 'living-60',
       tagline: 'Balanced dual-module proportions for everyday residential life.',
       summary:
         'Two-bedroom contemporary residence combining generous natural light, a central social kitchen, and refined Nordic timber detailing.',
       description:
-        'EVERHAUS Living 60 is our benchmark two-bedroom modular home. Two precision factory modules join seamlessly on site to create an expansive 60 m² layout with distinct private sleeping wings, dedicated storage, and floor-to-ceiling garden elevation glazing.',
+        'Passivhaus Micro Homes Living 60 is our benchmark two-bedroom modular home. Two precision factory modules join seamlessly on site to create an expansive 60 m² layout with distinct private sleeping wings, dedicated storage, and floor-to-ceiling garden elevation glazing.',
       category: 'Living',
       useType: 'residential',
       storeys: 1,
@@ -583,7 +583,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
       ],
     },
     {
-      name: 'EVERHAUS Family 80',
+      name: 'Passivhaus Micro Homes Family 80',
       slug: 'family-80',
       tagline: 'Three bedrooms, dual bathrooms, and effortless circulation.',
       summary:
@@ -617,13 +617,13 @@ export async function seedDatabase(forceReset = false): Promise<void> {
       ],
     },
     {
-      name: 'EVERHAUS Signature 100',
+      name: 'Passivhaus Micro Homes Signature 100',
       slug: 'signature-100',
       tagline: 'Architectural L-form framing a sheltered private courtyard.',
       summary:
         'A 100 m² three-bedroom pavilion layout engineered to embrace sunlight while shielding outdoor terrace living from coastal breezes.',
       description:
-        'EVERHAUS Signature 100 introduces an L-shaped architectural plan with distinct day and night wings wrapped around a sun-drenched oak courtyard. Dual-aspect floor-to-ceiling glazing brings nature into every corridor.',
+        'Passivhaus Micro Homes Signature 100 introduces an L-shaped architectural plan with distinct day and night wings wrapped around a sun-drenched oak courtyard. Dual-aspect floor-to-ceiling glazing brings nature into every corridor.',
       category: 'Signature',
       useType: 'residential',
       storeys: 1,
@@ -650,7 +650,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
       ],
     },
     {
-      name: 'EVERHAUS Grand 120',
+      name: 'Passivhaus Micro Homes Grand 120',
       slug: 'grand-120',
       tagline: 'Flagship multi-volume Nordic architecture at 120 m².',
       summary:
@@ -682,13 +682,13 @@ export async function seedDatabase(forceReset = false): Promise<void> {
       ],
     },
     {
-      name: 'EVERHAUS Bespoke',
+      name: 'Passivhaus Micro Homes Bespoke',
       slug: 'bespoke',
       tagline: 'Tailored modular architecture shaped to your site and ambition.',
       summary:
         'Custom multi-module residences, hospitality pavilions, and commercial spaces designed in collaboration with our architectural studio.',
       description:
-        'When a landscape demands an individualized orientation, sloped-terrain stepping, or bespoke spatial program, EVERHAUS Bespoke translates your architectural vision into factory-engineered precision modules.',
+        'When a landscape demands an individualized orientation, sloped-terrain stepping, or bespoke spatial program, Passivhaus Micro Homes Bespoke translates your architectural vision into factory-engineered precision modules.',
       category: 'Bespoke',
       useType: 'both',
       storeys: 2,
@@ -801,7 +801,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
       architecturalConcept:
         'Arranged around a sheltered L-shaped courtyard deck, this demonstration concept illustrates minimal ground disturbance via helical screw-pile foundations and full-height glazing framing horizon views.',
       specifications: [
-        { label: 'Concept Basis', value: 'EVERHAUS Signature 100' },
+        { label: 'Concept Basis', value: 'Passivhaus Micro Homes Signature 100' },
         { label: 'Envelope Concept', value: 'Dark ThermoWood & Triple Glazing' },
         { label: 'Status', value: 'Demonstration Architectural Visualization' },
       ],
@@ -826,7 +826,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
       architecturalConcept:
         'Positioned delicately between mature silver birches, the 25 m² unit maximizes visual connection through corner glazing while keeping site works minimal.',
       specifications: [
-        { label: 'Concept Basis', value: 'EVERHAUS Studio 25' },
+        { label: 'Concept Basis', value: 'Passivhaus Micro Homes Studio 25' },
         { label: 'Foundation Concept', value: 'Elevated Helical Piles' },
         { label: 'Status', value: 'Demonstration Architectural Visualization' },
       ],
@@ -847,7 +847,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
       architecturalConcept:
         'Two parallel CLT volumes bridged by a glazed gallery atrium capture southern light throughout shifting seasonal weather.',
       specifications: [
-        { label: 'Concept Basis', value: 'EVERHAUS Grand 120 Bespoke' },
+        { label: 'Concept Basis', value: 'Passivhaus Micro Homes Grand 120 Bespoke' },
         { label: 'Interior Package', value: 'Natural Oak & Limestone' },
         { label: 'Status', value: 'Demonstration Architectural Visualization' },
       ],
@@ -897,7 +897,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
       excerpt:
         'Exploring how acoustic proportions, natural daylight orientation, and clean CLT joinery create tranquil modern spaces.',
       content:
-        'Scandinavian architectural restraint is rarely about minimalism for its own sake—it is about removing visual noise so material warmth and surrounding landscapes take center stage.\n\nIn modular design, factory-controlled precision allows narrow shadow gaps, continuous ceiling planes, and exact window alignment with woodland or coastal horizons. Rather than treating modular systems as rigid boxes, EVERHAUS approaches each module as a finely tuned architectural instrument.\n\nNote: Technical details discussed represent EVERHAUS architectural design philosophy and conceptual systems.',
+        'Scandinavian architectural restraint is rarely about minimalism for its own sake—it is about removing visual noise so material warmth and surrounding landscapes take center stage.\n\nIn modular design, factory-controlled precision allows narrow shadow gaps, continuous ceiling planes, and exact window alignment with woodland or coastal horizons. Rather than treating modular systems as rigid boxes, Passivhaus Micro Homes approaches each module as a finely tuned architectural instrument.\n\nNote: Technical details discussed represent Passivhaus Micro Homes architectural design philosophy and conceptual systems.',
       coverImage: '/assets/images/interior-living.webp',
       readingTimeMinutes: 5,
     },
@@ -988,7 +988,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
       projectRef: 'PRJ-DEMO60',
       title: 'Lochside Living 60 Residence (Demo Client Record)',
       userId: demoCustomer._id,
-      homeModelName: 'EVERHAUS Living 60',
+      homeModelName: 'Passivhaus Micro Homes Living 60',
       homeModelSlug: 'living-60',
       siteLocation: 'Perthshire Countryside Plot (Illustrative)',
       country: 'United Kingdom',
@@ -1073,11 +1073,11 @@ export async function seedDatabase(forceReset = false): Promise<void> {
         customerName: demoCustomer.fullName,
         customerEmail: demoCustomer.email,
         country: 'United Kingdom',
-        homeModelName: 'EVERHAUS Living 60',
+        homeModelName: 'Passivhaus Micro Homes Living 60',
         homeModelSlug: 'living-60',
         currency: 'GBP',
         lineItems: [
-          { label: 'EVERHAUS Living 60 Base Unit', category: 'Base Home', amount: 108000 },
+          { label: 'Passivhaus Micro Homes Living 60 Base Unit', category: 'Base Home', amount: 108000 },
           { label: 'Dark Timber Cladding', category: 'Exterior Finish', amount: 3200 },
           { label: 'Panoramic Sliding Glazing', category: 'Windows & Doors', amount: 6200 },
           { label: 'Natural Oak Interior Package', category: 'Interior Package', amount: 12000 },
@@ -1161,7 +1161,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
       planningPermissionStatus: 'Pre-application stage',
       siteAccessDetails: 'Single-track surfaced lane, 4.2m gate width',
       utilityAvailability: ['Electricity nearby', 'Mains water'],
-      preferredHomeModel: 'EVERHAUS Living 60',
+      preferredHomeModel: 'Passivhaus Micro Homes Living 60',
       projectBudget: '£120,000 – £180,000',
       assessmentStatus: 'report_ready',
       reviewerNotes: 'Good preliminary road clearance; verify turning radius for 14m crane loader.',
@@ -1187,7 +1187,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
       fullName: demoCustomer.fullName,
       email: demoCustomer.email,
       country: 'United Kingdom',
-      preferredHomeModel: 'EVERHAUS Living 60',
+      preferredHomeModel: 'Passivhaus Micro Homes Living 60',
       message: 'Interested in screw-pile foundation options and Dark Timber cladding finish.',
       userId: demoCustomer._id,
       status: 'responded',
@@ -1210,7 +1210,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
         senderId: demoCustomer._id,
         senderName: 'Henrik Lindqvist (Studio Admin)',
         senderRole: 'Super Admin',
-        body: 'Welcome to your EVERHAUS portal, Claire. We have reviewed your preliminary dimensions and prepared the conceptual elevation pack for your review.',
+        body: 'Welcome to your Passivhaus Micro Homes portal, Claire. We have reviewed your preliminary dimensions and prepared the conceptual elevation pack for your review.',
         readByCustomer: false,
         readByStaff: true,
       },
@@ -1239,7 +1239,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
   if (mediaCount === 0) {
     await MediaModel.insertMany([
       {
-        title: 'EVERHAUS Twilight Hero Residence',
+        title: 'Passivhaus Micro Homes Twilight Hero Residence',
         kind: 'image',
         url: '/assets/images/hero-twilight.webp',
         mimeType: 'image/webp',
@@ -1247,7 +1247,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
         tags: ['hero', 'twilight', 'exterior'],
       },
       {
-        title: 'EVERHAUS Studio 25 Birch Clearing',
+        title: 'Passivhaus Micro Homes Studio 25 Birch Clearing',
         kind: 'image',
         url: '/assets/images/studio-25.webp',
         mimeType: 'image/webp',
@@ -1255,7 +1255,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
         tags: ['studio-25', 'compact', 'exterior'],
       },
       {
-        title: 'EVERHAUS Living 60 Meadow Elevation',
+        title: 'Passivhaus Micro Homes Living 60 Meadow Elevation',
         kind: 'image',
         url: '/assets/images/living-60.webp',
         mimeType: 'image/webp',
@@ -1263,7 +1263,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
         tags: ['living-60', 'exterior'],
       },
       {
-        title: 'EVERHAUS Natural Oak Interior',
+        title: 'Passivhaus Micro Homes Natural Oak Interior',
         kind: 'image',
         url: '/assets/images/interior-living.webp',
         mimeType: 'image/webp',
@@ -1277,7 +1277,7 @@ export async function seedDatabase(forceReset = false): Promise<void> {
 export async function seedDatabaseIfEmpty(): Promise<void> {
   const count = await HomeModel.countDocuments();
   if (count === 0) {
-    console.log('[Seed] Database empty — seeding EVERHAUS demonstration dataset...');
+    console.log('[Seed] Database empty — seeding Passivhaus Micro Homes demonstration dataset...');
     await seedDatabase(false);
     console.log('[Seed] Seeding completed.');
   }

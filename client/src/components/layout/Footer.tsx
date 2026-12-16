@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 border-b border-ivory/15 items-end">
           <div className="lg:col-span-7">
             <p className="text-[11px] uppercase tracking-[0.26em] text-oak mb-4">
-              EVERHAUS Architectural Studio
+              Passivhaus Micro Homes Architectural Studio
             </p>
             <h2 className="font-editorial text-4xl md:text-6xl font-normal leading-tight text-ivory">
               {t('footer.headline')}
@@ -205,7 +205,7 @@ export const Footer: React.FC = () => {
               </button>
             </form>
             {status === 'done' && (
-              <p className="text-xs text-oak mt-2">Subscribed to the EVERHAUS Journal.</p>
+              <p className="text-xs text-oak mt-2">Subscribed to the Passivhaus Micro Homes Journal.</p>
             )}
             {status === 'error' && <p className="text-xs text-red-300 mt-2">{errMsg}</p>}
 
@@ -225,16 +225,19 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Oversized EVERHAUS Architectural Wordmark */}
-        <div className="py-10 select-none">
-          <div className="font-heading font-light text-[13vw] md:text-[11.5vw] leading-[0.86] tracking-[0.06em] text-ivory/95 text-center">
-            EVERHAUS
+        {/* Oversized Passivhaus Micro Homes Architectural Wordmark */}
+        <div className="py-10 select-none text-center">
+          <div className="font-heading font-light text-[10.5vw] md:text-[9.2vw] leading-[0.88] tracking-[0.06em] text-ivory/95">
+            PASSIVHAUS
+          </div>
+          <div className="font-heading text-xs md:text-base tracking-[0.45em] text-oak uppercase mt-3">
+            MICRO HOMES
           </div>
         </div>
 
         <div className="pt-6 border-t border-ivory/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-ivory/55">
           <div>
-            © {new Date().getFullYear()} EVERHAUS. Designed for Life. Built for Tomorrow.
+            © {new Date().getFullYear()} Passivhaus Micro Homes. Designed for Life. Built for Tomorrow.
           </div>
           <div>
             Illustrative specifications, conceptual imagery &amp; demonstration estimates until formal project approval.

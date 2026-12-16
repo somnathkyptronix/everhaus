@@ -200,7 +200,7 @@ export const ConfiguratorPage: React.FC = () => {
     <div className="pt-20 pb-28 bg-ivory min-h-screen">
       <SeoHead
         title="3D Home Configurator"
-        description="Configure your EVERHAUS modular residence in interactive 3D: choose exterior cladding, roof geometry, glazing, interior packages, and sustainable upgrades."
+        description="Configure your Passivhaus Micro Homes modular residence in interactive 3D: choose exterior cladding, roof geometry, glazing, interior packages, and sustainable upgrades."
         canonicalPath="/configurator"
       />
 

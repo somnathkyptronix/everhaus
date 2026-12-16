@@ -1,4 +1,4 @@
-# EVERHAUS — Local Setup Guide
+# Passivhaus Micro Homes — Local Setup Guide
 
 ## Prerequisites
 

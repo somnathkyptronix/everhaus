@@ -14,7 +14,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   structuredData,
 }) => {
   useEffect(() => {
-    document.title = title.includes('EVERHAUS') ? title : `${title} | EVERHAUS`;
+    document.title = title.includes('Passivhaus Micro Homes') ? title : `${title} | Passivhaus Micro Homes`;
 
     if (description) {
       let meta = document.querySelector('meta[name="description"]');
@@ -38,10 +38,10 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     }
 
     if (structuredData) {
-      let script = document.getElementById('everhaus-jsonld') as HTMLScriptElement | null;
+      let script = document.getElementById('passivhaus-jsonld') as HTMLScriptElement | null;
       if (!script) {
         script = document.createElement('script');
-        script.id = 'everhaus-jsonld';
+        script.id = 'passivhaus-jsonld';
         script.type = 'application/ld+json';
         document.head.appendChild(script);
       }

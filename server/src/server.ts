@@ -9,10 +9,10 @@ async function start() {
     await seedDatabaseIfEmpty();
     const app = createApp();
     app.listen(env.port, () => {
-      console.log(`[EVERHAUS API] Running on http://localhost:${env.port}`);
+      console.log(`[Passivhaus Micro Homes API] Running on http://localhost:${env.port}`);
     });
   } catch (err) {
-    console.error('[EVERHAUS API] Failed to start:', err);
+    console.error('[Passivhaus Micro Homes API] Failed to start:', err);
     process.exit(1);
   }
 }

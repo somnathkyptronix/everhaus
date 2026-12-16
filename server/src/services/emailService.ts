@@ -44,7 +44,7 @@ export function buildBrandedEmailHtml(title: string, bodyParagraphs: string[], r
   <div style="background:#F5F3EE;padding:40px 20px;font-family:'DM Sans',Arial,sans-serif;color:#242424;">
     <div style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E5E0D8;">
       <div style="background:#182820;padding:28px 32px;color:#F5F3EE;">
-        <div style="letter-spacing:0.28em;font-size:18px;font-weight:600;">EVERHAUS</div>
+        <div style="letter-spacing:0.28em;font-size:18px;font-weight:600;">Passivhaus Micro Homes</div>
         <div style="font-size:11px;letter-spacing:0.16em;color:#C1AD91;margin-top:6px;">DESIGNED FOR LIFE. BUILT FOR TOMORROW.</div>
       </div>
       <div style="padding:32px;">
@@ -52,7 +52,7 @@ export function buildBrandedEmailHtml(title: string, bodyParagraphs: string[], r
         ${refBlock}
         ${bodyParagraphs.map((p) => `<p style="line-height:1.65;color:#242424;margin:0 0 14px;">${p}</p>`).join('')}
         <hr style="border:none;border-top:1px solid #E5E0D8;margin:28px 0;" />
-        <p style="font-size:12px;color:#666;">EVERHAUS Architectural Studio — Indicative enquiry confirmation.</p>
+        <p style="font-size:12px;color:#666;">Passivhaus Micro Homes Architectural Studio — Indicative enquiry confirmation.</p>
       </div>
     </div>
   </div>`;

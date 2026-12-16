@@ -8,7 +8,7 @@ const STAGES = [
     num: '01',
     title: 'Discover',
     subtitle: 'Understanding your land, lifestyle, and brief',
-    text: 'Every project begins by listening. We examine how you plan to live or operate within the space, discuss indicative budget parameters, and match your goals against either an existing EVERHAUS archetype or a bespoke commission.',
+    text: 'Every project begins by listening. We examine how you plan to live or operate within the space, discuss indicative budget parameters, and match your goals against either an existing Passivhaus Micro Homes archetype or a bespoke commission.',
     image: '/assets/images/interior-living.webp',
   },
   {
@@ -50,7 +50,7 @@ const STAGES = [
     num: '07',
     title: 'Handover',
     subtitle: 'Final inspections, documentation, and keys',
-    text: 'Following multi-point commissioning and walk-through inspections, you receive complete architectural manuals, maintenance guidance, and handover to begin living in your EVERHAUS.',
+    text: 'Following multi-point commissioning and walk-through inspections, you receive complete architectural manuals, maintenance guidance, and handover to begin living in your Passivhaus Micro Homes.',
     image: '/assets/images/hero-twilight.webp',
   },
 ];
@@ -62,7 +62,7 @@ export const HowItWorksPage: React.FC = () => {
     <div className="pt-28 pb-24 bg-ivory min-h-screen">
       <SeoHead
         title="How It Works — 7-Stage Modular Journey"
-        description="Follow the EVERHAUS architectural workflow from Stage 01 Discover through precision factory manufacturing, site installation, and handover."
+        description="Follow the Passivhaus Micro Homes architectural workflow from Stage 01 Discover through precision factory manufacturing, site installation, and handover."
         canonicalPath="/how-it-works"
       />
 

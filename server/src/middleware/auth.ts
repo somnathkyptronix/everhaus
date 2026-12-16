@@ -30,7 +30,7 @@ export function setAuthCookies(res: Response, payload: AuthTokenPayload): void {
   const accessToken = signAccessToken(payload);
   const refreshToken = signRefreshToken(payload);
 
-  res.cookie('everhaus_access', accessToken, {
+  res.cookie('passivhaus_access', accessToken, {
     httpOnly: true,
     secure: env.cookieSecure,
     sameSite: env.cookieSameSite,
@@ -38,7 +38,7 @@ export function setAuthCookies(res: Response, payload: AuthTokenPayload): void {
     path: '/',
   });
 
-  res.cookie('everhaus_refresh', refreshToken, {
+  res.cookie('passivhaus_refresh', refreshToken, {
     httpOnly: true,
     secure: env.cookieSecure,
     sameSite: env.cookieSameSite,
@@ -48,8 +48,8 @@ export function setAuthCookies(res: Response, payload: AuthTokenPayload): void {
 }
 
 export function clearAuthCookies(res: Response): void {
-  res.clearCookie('everhaus_access', { path: '/' });
-  res.clearCookie('everhaus_refresh', { path: '/' });
+  res.clearCookie('passivhaus_access', { path: '/' });
+  res.clearCookie('passivhaus_refresh', { path: '/' });
 }
 
 export async function optionalAuth(
@@ -58,14 +58,14 @@ export async function optionalAuth(
   next: NextFunction
 ): Promise<void> {
   try {
-    const access = req.cookies?.everhaus_access;
+    const access = req.cookies?.passivhaus_access;
     if (access) {
       const decoded = jwt.verify(access, env.jwtAccessSecret) as AuthTokenPayload;
       req.user = decoded;
       return next();
     }
 
-    const refresh = req.cookies?.everhaus_refresh;
+    const refresh = req.cookies?.passivhaus_refresh;
     if (refresh) {
       const decoded = jwt.verify(refresh, env.jwtRefreshSecret) as AuthTokenPayload;
       const userDoc = await UserModel.findById(decoded.sub).lean();

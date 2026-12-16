@@ -34,7 +34,7 @@ export const CheckMySitePage: React.FC = () => {
   const [siteAccessDetails, setSiteAccessDetails] = useState('');
   const [utilities, setUtilities] = useState<string[]>(['Mains electricity nearby']);
 
-  const [preferredHomeModel, setPreferredHomeModel] = useState('EVERHAUS Living 60');
+  const [preferredHomeModel, setPreferredHomeModel] = useState('Passivhaus Micro Homes Living 60');
   const [projectBudget, setProjectBudget] = useState('£100,000 – £180,000');
   const [preferredCompletionDate, setPreferredCompletionDate] = useState('');
   const [additionalInformation, setAdditionalInformation] = useState('');
@@ -388,13 +388,13 @@ export const CheckMySitePage: React.FC = () => {
                     onChange={(e) => setPreferredHomeModel(e.target.value)}
                     className="w-full border border-charcoal/20 px-3 py-2.5 text-sm"
                   >
-                    <option>EVERHAUS Studio 25</option>
-                    <option>EVERHAUS Compact 40</option>
-                    <option>EVERHAUS Living 60</option>
-                    <option>EVERHAUS Family 80</option>
-                    <option>EVERHAUS Signature 100</option>
-                    <option>EVERHAUS Grand 120</option>
-                    <option>EVERHAUS Bespoke</option>
+                    <option>Passivhaus Micro Homes Studio 25</option>
+                    <option>Passivhaus Micro Homes Compact 40</option>
+                    <option>Passivhaus Micro Homes Living 60</option>
+                    <option>Passivhaus Micro Homes Family 80</option>
+                    <option>Passivhaus Micro Homes Signature 100</option>
+                    <option>Passivhaus Micro Homes Grand 120</option>
+                    <option>Passivhaus Micro Homes Bespoke</option>
                   </select>
                 </div>
                 <div>
@@ -470,7 +470,7 @@ export const CheckMySitePage: React.FC = () => {
               {error && <p className="text-xs text-red-700">{error}</p>}
 
               <p className="text-[11px] text-charcoal/65 bg-ivory p-4 border-l-2 border-oak">
-                Important: Submitting a site appraisal initiates a preliminary architectural &amp; logistics review. EVERHAUS does not guarantee municipal planning permission or engineering viability prior to formal survey.
+                Important: Submitting a site appraisal initiates a preliminary architectural &amp; logistics review. Passivhaus Micro Homes does not guarantee municipal planning permission or engineering viability prior to formal survey.
               </p>
 
               <div className="flex justify-between">

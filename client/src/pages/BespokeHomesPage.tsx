@@ -66,7 +66,7 @@ export const BespokeHomesPage: React.FC = () => {
     <div className="pt-28 pb-24 bg-ivory min-h-screen">
       <SeoHead
         title="Bespoke Homes — Custom Modular Architecture"
-        description="Commission a tailored EVERHAUS modular residence, coastal retreat, garden studio, or commercial architectural pavilion."
+        description="Commission a tailored Passivhaus Micro Homes modular residence, coastal retreat, garden studio, or commercial architectural pavilion."
         canonicalPath="/bespoke"
       />
 
@@ -77,7 +77,7 @@ export const BespokeHomesPage: React.FC = () => {
               Custom Architectural Commissions
             </p>
             <h1 className="font-heading text-4xl md:text-6xl font-light text-forest leading-tight">
-              Your Vision. Your Space. Your EVERHAUS.
+              Your Vision. Your Space. Your Passivhaus Micro Homes.
             </h1>
             <p className="text-sm md:text-base text-charcoal/75 leading-relaxed">
               When a site calls for non-standard module geometry, stepped topography, courtyard wings, or commercial hospitality layouts, our studio adapts modular timber architecture around your exact brief.

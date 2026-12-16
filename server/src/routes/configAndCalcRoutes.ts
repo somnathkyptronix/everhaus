@@ -340,10 +340,10 @@ router.post(
 
         await sendEmailNotification({
           to: emailTo,
-          subject: `EVERHAUS Configuration & Estimate (${referenceCode})`,
-          text: `Thank you ${nameTo}. Your EVERHAUS ${home.name} configuration (${referenceCode}) has been recorded.`,
+          subject: `Passivhaus Micro Homes Configuration & Estimate (${referenceCode})`,
+          text: `Thank you ${nameTo}. Your Passivhaus Micro Homes ${home.name} configuration (${referenceCode}) has been recorded.`,
           html: buildBrandedEmailHtml(
-            'Your EVERHAUS Configuration Summary',
+            'Your Passivhaus Micro Homes Configuration Summary',
             [
               `Dear ${nameTo},`,
               `We have saved your ${home.name} architectural configuration and recorded quotation reference ${qNum}.`,
@@ -355,7 +355,7 @@ router.post(
 
         await sendEmailNotification({
           to: env.adminNotificationEmail,
-          subject: `New EVERHAUS Quotation Request (${qNum})`,
+          subject: `New Passivhaus Micro Homes Quotation Request (${qNum})`,
           text: `Customer ${nameTo} (${emailTo}) requested quotation for ${home.name}.`,
           html: buildBrandedEmailHtml(
             'New Studio Configuration Quotation Request',
@@ -382,7 +382,7 @@ router.post(
 
 router.post('/estimate-pdf', async (req: Request, res: Response) => {
   const schema = calculateSchema.extend({
-    customerName: z.string().default('EVERHAUS Visitor'),
+    customerName: z.string().default('Passivhaus Micro Homes Visitor'),
     customerEmail: z.string().default('—'),
   });
   const parsed = schema.safeParse(req.body);

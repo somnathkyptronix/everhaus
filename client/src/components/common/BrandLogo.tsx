@@ -23,12 +23,17 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ light = false, className =
         <path d="M12.5 30V18H23.5V30" stroke={strokeAccent} strokeWidth="1.6" />
         <line x1="2" y1="30" x2="34" y2="30" stroke={strokeMain} strokeWidth="1.75" />
       </svg>
-      <span
-        className={`font-heading text-sm md:text-base font-semibold tracking-[0.32em] ${
-          light ? 'text-ivory' : 'text-forest'
-        }`}
-      >
-        EVERHAUS
+      <span className="flex flex-col leading-none">
+        <span
+          className={`font-heading text-sm md:text-[15px] font-semibold tracking-[0.26em] ${
+            light ? 'text-ivory' : 'text-forest'
+          }`}
+        >
+          PASSIVHAUS
+        </span>
+        <span className="text-[9px] tracking-[0.34em] text-oak uppercase mt-1">
+          Micro Homes
+        </span>
       </span>
     </span>
   );

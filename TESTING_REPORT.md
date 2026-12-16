@@ -1,7 +1,7 @@
-# EVERHAUS — Testing & Verification Report
+# Passivhaus Micro Homes — Testing & Verification Report
 
 ## 1. Environment & Database Seeding
-- **MongoDB**: Verified local connection to `mongodb://127.0.0.1:27017/everhaus`.
+- **MongoDB**: Verified local connection to `mongodb://127.0.0.1:27017/passivhaus_micro_homes`.
 - **Database Seeding (`npm run seed`)**: Executed `tsx src/seed/seedDatabase.ts` cleanly (exit code `0`), populating roles, demo accounts, 7 home models (`Studio 25` to `Bespoke`), specifications, conceptual floor plans, configuration options, regional pricing rules (`UK`, `DK`, `DE`, `IE`), portfolio concepts, insights, translations (`en`, `da`, `de`), and a complete Client Portal demo project (`PRJ-DEMO60`).
 
 ## 2. Production Builds (`npm run build`)
@@ -21,7 +21,7 @@
 
 ## 4. Live Production Server Smoke Verification
 Started `server/dist/server.js` in `NODE_ENV=production` on port `5055` and verified:
-- `GET /api/health` → `200` (`ok`, `EVERHAUS`)
+- `GET /api/health` → `200` (`ok`, `Passivhaus Micro Homes`)
 - `GET /api/public/bootstrap?locale=en` → `200` (`6` featured homes returned)
 - `GET /api/homes` → `200` (`7` home models returned)
 - `GET /` → `200` (`1894` bytes HTML SPA served)

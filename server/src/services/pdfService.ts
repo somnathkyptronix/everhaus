@@ -21,7 +21,7 @@ export function streamQuotationPdf(
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader(
     'Content-Disposition',
-    `attachment; filename="EVERHAUS-Estimate-${data.referenceNumber}.pdf"`
+    `attachment; filename="Passivhaus-Micro-Homes-Estimate-${data.referenceNumber}.pdf"`
   );
   doc.pipe(res);
 
@@ -29,8 +29,8 @@ export function streamQuotationPdf(
   doc.rect(0, 0, doc.page.width, 110).fill('#182820');
   doc
     .fillColor('#F5F3EE')
-    .fontSize(22)
-    .text('EVERHAUS', 50, 36, { characterSpacing: 5 });
+    .fontSize(15)
+    .text('PASSIVHAUS MICRO HOMES', 50, 38, { characterSpacing: 3.5 });
   doc
     .fillColor('#C1AD91')
     .fontSize(9)
@@ -128,7 +128,7 @@ export function streamHomeBrochurePdf(
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader(
     'Content-Disposition',
-    `attachment; filename="EVERHAUS-${home.name.replace(/\s+/g, '-')}-Specification.pdf"`
+    `attachment; filename="Passivhaus-Micro-Homes-${home.name.replace(/\s+/g, '-')}-Specification.pdf"`
   );
   doc.pipe(res);
 
@@ -136,7 +136,7 @@ export function streamHomeBrochurePdf(
   doc.fillColor('#C1AD91').fontSize(9).text('ARCHITECTURAL CONCEPT DOSSIER', 50, 32, {
     characterSpacing: 2,
   });
-  doc.fillColor('#F5F3EE').fontSize(24).text(home.name, 50, 52);
+  doc.fillColor('#F5F3EE').fontSize(20).text(home.name, 50, 52);
   doc.fillColor('#F5F3EE').fontSize(11).text(home.tagline, 50, 86);
 
   doc.fillColor('#182820').fontSize(14).text('Spatial Overview', 50, 155);

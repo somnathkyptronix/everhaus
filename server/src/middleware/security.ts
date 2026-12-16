@@ -15,8 +15,10 @@ if (env.cloudinaryCloudName && env.cloudinaryApiKey && env.cloudinaryApiSecret) 
   });
 }
 
-// Local uploads directory
-export const UPLOAD_DIR = path.resolve(process.cwd(), 'uploads');
+// Local uploads directory (uses writable /tmp on Vercel serverless runtime)
+export const UPLOAD_DIR = env.isVercel
+  ? '/tmp/uploads'
+  : path.resolve(process.cwd(), 'uploads');
 if (!fs.existsSync(UPLOAD_DIR)) {
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 }
@@ -51,20 +53,51 @@ export function sanitizeInputs(req: Request, _res: Response, next: NextFunction)
 }
 
 // CSRF / Origin validation for state-changing requests with cookies
+export function isAllowedOrigin(origin: string | undefined, req?: Request): boolean {
+  if (!origin) return true;
+  if (
+    origin === env.clientUrl ||
+    origin.startsWith('http://localhost:') ||
+    origin.startsWith('http://127.0.0.1:')
+  ) {
+    return true;
+  }
+  const reqHost = (req?.headers['x-forwarded-host'] || req?.headers.host) as string | undefined;
+  if (reqHost && (origin === `https://${reqHost}` || origin === `http://${reqHost}`)) {
+    return true;
+  }
+  if (
+    (process.env.VERCEL_URL && origin === `https://${process.env.VERCEL_URL}`) ||
+    (process.env.VERCEL_BRANCH_URL && origin === `https://${process.env.VERCEL_BRANCH_URL}`) ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL &&
+      origin === `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
+  ) {
+    return true;
+  }
+  return false;
+}
+
 export function csrfOriginCheck(req: Request, res: Response, next: NextFunction): void {
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
     return next();
   }
   const origin = req.headers.origin;
   const referer = req.headers.referer;
-  const allowedOrigin = env.clientUrl;
-  if (origin && origin !== allowedOrigin && !origin.startsWith('http://localhost:')) {
+  if (origin && !isAllowedOrigin(origin, req)) {
     res.status(403).json({ error: 'Cross-origin request rejected by CSRF protection' });
     return;
   }
-  if (!origin && referer && !referer.startsWith(allowedOrigin) && !referer.startsWith('http://localhost:')) {
-    res.status(403).json({ error: 'Invalid referer header' });
-    return;
+  if (!origin && referer) {
+    try {
+      const refOrigin = new URL(referer).origin;
+      if (!isAllowedOrigin(refOrigin, req)) {
+        res.status(403).json({ error: 'Invalid referer header' });
+        return;
+      }
+    } catch {
+      res.status(403).json({ error: 'Invalid referer header' });
+      return;
+    }
   }
   next();
 }
@@ -157,7 +190,7 @@ export async function persistUploadedFile(file: Express.Multer.File): Promise<{
   if (env.cloudinaryCloudName && env.cloudinaryApiKey && env.cloudinaryApiSecret) {
     try {
       const result = await cloudinary.uploader.upload(file.path, {
-        folder: 'everhaus-uploads',
+        folder: 'passivhaus-uploads',
         resource_type: 'auto',
       });
       fs.unlink(file.path, () => undefined);

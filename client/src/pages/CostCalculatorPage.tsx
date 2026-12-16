@@ -131,7 +131,7 @@ export const CostCalculatorPage: React.FC = () => {
       credentials: 'include',
       body: JSON.stringify({
         ...payload,
-        customerName: customerName || 'EVERHAUS Client',
+        customerName: customerName || 'Passivhaus Micro Homes Client',
         customerEmail: customerEmail || '—',
       }),
     });
@@ -140,7 +140,7 @@ export const CostCalculatorPage: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `EVERHAUS-${homeSlug}-Estimate.pdf`;
+    a.download = `Passivhaus-Micro-Homes-${homeSlug}-Estimate.pdf`;
     a.click();
     URL.revokeObjectURL(url);
   };

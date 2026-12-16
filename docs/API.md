@@ -1,10 +1,10 @@
-# EVERHAUS — REST API Documentation
+# Passivhaus Micro Homes — REST API Documentation
 
 Base URL: `/api`
 
 ## Authentication (`/api/auth`)
 - `POST /auth/register` — Register customer account, sets HTTP-only JWT cookies
-- `POST /auth/login` — Authenticate user, sets `everhaus_access` & `everhaus_refresh` HTTP-only cookies
+- `POST /auth/login` — Authenticate user, sets `passivhaus_access` & `passivhaus_refresh` HTTP-only cookies
 - `POST /auth/logout` — Clear auth cookies
 - `GET /auth/me` — Fetch authenticated profile (`requireAuth`)
 - `PATCH /auth/preferences` — Update language, currency, or phone (`requireAuth`)

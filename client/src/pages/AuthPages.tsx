@@ -36,7 +36,7 @@ export const LoginPage: React.FC = () => {
       <div className="max-w-md mx-auto bg-pure border border-charcoal/15 p-8 md:p-10 space-y-6">
         <div>
           <p className="text-[11px] uppercase tracking-[0.22em] text-oak mb-2">
-            EVERHAUS Portal Access
+            Passivhaus Micro Homes Portal Access
           </p>
           <h1 className="font-heading text-3xl font-light text-forest">Sign In</h1>
         </div>
@@ -75,7 +75,7 @@ export const LoginPage: React.FC = () => {
         </form>
 
         <div className="pt-4 border-t border-charcoal/12 text-xs text-charcoal/70 flex justify-between">
-          <span>New to EVERHAUS?</span>
+          <span>New to Passivhaus Micro Homes?</span>
           <Link to="/register" className="text-forest underline font-medium">
             Create Client Account
           </Link>
@@ -90,7 +90,7 @@ export const LoginPage: React.FC = () => {
             <button
               type="button"
               onClick={() =>
-                submitLogin('claire.henderson@everhaus.example', 'EverhausClient!2026')
+                submitLogin('claire.henderson@passivhausmicrohomes.example', 'PassivhausClient!2026')
               }
               className="py-2 px-3 border border-forest/30 text-forest hover:bg-forest hover:text-ivory transition-colors"
             >
@@ -98,7 +98,7 @@ export const LoginPage: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => submitLogin('admin@everhaus.example', 'ChangeMeNow!2026')}
+              onClick={() => submitLogin('admin@passivhausmicrohomes.example', 'ChangeMeNow!2026')}
               className="py-2 px-3 border border-oak text-forest hover:bg-oak transition-colors"
             >
               Demo Admin Studio
@@ -156,7 +156,7 @@ export const RegisterPage: React.FC = () => {
       <div className="max-w-md mx-auto bg-pure border border-charcoal/15 p-8 md:p-10 space-y-6">
         <div>
           <p className="text-[11px] uppercase tracking-[0.22em] text-oak mb-2">
-            EVERHAUS Client Portal
+            Passivhaus Micro Homes Client Portal
           </p>
           <h1 className="font-heading text-3xl font-light text-forest">Create Account</h1>
         </div>

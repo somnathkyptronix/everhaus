@@ -1,14 +1,18 @@
 import express from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
+import * as helmetModule from 'helmet';
+import type { HelmetOptions } from 'helmet';
 import cookieParser from 'cookie-parser';
 import path from 'path';
 import fs from 'fs';
 import { env } from './config/env.js';
+import { connectDatabase } from './config/db.js';
+import { seedDatabaseIfEmpty } from './seed/seedDatabase.js';
 import {
   csrfOriginCheck,
   errorHandler,
   generalApiLimiter,
+  isAllowedOrigin,
   sanitizeInputs,
   UPLOAD_DIR,
 } from './middleware/security.js';
@@ -24,8 +28,14 @@ export function createApp() {
 
   app.set('trust proxy', 1);
 
+  type HelmetFn = (options?: Readonly<HelmetOptions>) => express.RequestHandler;
+  const helmetMiddleware: HelmetFn =
+    typeof (helmetModule as unknown as { default?: unknown }).default === 'function'
+      ? (helmetModule as unknown as { default: HelmetFn }).default
+      : (helmetModule as unknown as HelmetFn);
+
   app.use(
-    helmet({
+    helmetMiddleware({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
       contentSecurityPolicy: false,
     })
@@ -35,10 +45,8 @@ export function createApp() {
     cors({
       origin: (origin, callback) => {
         if (
-          !origin ||
-          origin === env.clientUrl ||
-          origin.startsWith('http://localhost:') ||
-          origin.startsWith('http://127.0.0.1:')
+          isAllowedOrigin(origin) ||
+          (origin && origin.endsWith('.vercel.app') && env.isVercel)
         ) {
           callback(null, true);
         } else {
@@ -49,18 +57,32 @@ export function createApp() {
     })
   );
 
+  let dbInitPromise: Promise<void> | null = null;
+  const ensureDbReady: express.RequestHandler = async (_req, _res, next) => {
+    try {
+      if (!dbInitPromise) {
+        dbInitPromise = connectDatabase().then(() => seedDatabaseIfEmpty());
+      }
+      await dbInitPromise;
+      next();
+    } catch (err) {
+      dbInitPromise = null;
+      next(err);
+    }
+  };
+
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: true, limit: '2mb' }));
   app.use(cookieParser());
   app.use(sanitizeInputs);
-  app.use('/api', generalApiLimiter, csrfOriginCheck);
+  app.use('/api', ensureDbReady, generalApiLimiter, csrfOriginCheck);
 
   app.use('/uploads', express.static(UPLOAD_DIR));
 
   app.get('/api/health', (_req, res) => {
     res.json({
       status: 'ok',
-      brand: 'EVERHAUS',
+      brand: 'Passivhaus Micro Homes',
       environment: env.nodeEnv,
       timestamp: new Date().toISOString(),
     });
@@ -75,7 +97,7 @@ export function createApp() {
   app.use('/api/admin', adminRoutes);
 
   // Dynamic XML sitemap convenience alias
-  app.get('/sitemap.xml', (req, res, next) => {
+  app.get('/sitemap.xml', ensureDbReady, (req, res, next) => {
     req.url = '/api/public/sitemap.xml';
     next();
   });

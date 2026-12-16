@@ -7,13 +7,13 @@ export const PageLoader: React.FC = () => {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return false;
-    return !sessionStorage.getItem('everhaus_loaded_once');
+    return !sessionStorage.getItem('passivhaus_loaded_once');
   });
 
   useEffect(() => {
     if (!visible) return;
     const timer = window.setTimeout(() => {
-      sessionStorage.setItem('everhaus_loaded_once', '1');
+      sessionStorage.setItem('passivhaus_loaded_once', '1');
       setVisible(false);
     }, 950);
     return () => window.clearTimeout(timer);
@@ -54,7 +54,14 @@ export const PageLoader: React.FC = () => {
               />
               <line x1="2" y1="30" x2="34" y2="30" stroke="#F5F3EE" strokeWidth="1.4" />
             </svg>
-            <div className="font-heading text-base tracking-[0.42em] text-ivory">EVERHAUS</div>
+            <div className="text-center">
+              <div className="font-heading text-base tracking-[0.42em] text-ivory">
+                PASSIVHAUS
+              </div>
+              <div className="text-[10px] tracking-[0.36em] uppercase text-ivory/75 mt-1">
+                Micro Homes
+              </div>
+            </div>
             <div className="text-[10px] tracking-[0.26em] uppercase text-oak">
               Designed for Life. Built for Tomorrow.
             </div>

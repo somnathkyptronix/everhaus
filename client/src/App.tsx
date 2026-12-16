@@ -85,7 +85,7 @@ const ScrollManager: React.FC = () => {
 const RouteFallback = () => (
   <div className="min-h-screen bg-ivory flex items-center justify-center">
     <div className="text-xs uppercase tracking-[0.26em] text-forest animate-pulse">
-      EVERHAUS
+      Passivhaus Micro Homes
     </div>
   </div>
 );

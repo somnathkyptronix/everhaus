@@ -6,7 +6,7 @@ import { seedDatabaseIfEmpty } from '../seed/seedDatabase.js';
 
 const app = createApp();
 
-describe('EVERHAUS API Integration Suite', () => {
+describe('Passivhaus Micro Homes API Integration Suite', () => {
   beforeAll(async () => {
     await connectDatabase();
     await seedDatabaseIfEmpty();
@@ -19,7 +19,7 @@ describe('EVERHAUS API Integration Suite', () => {
   it('returns health status', async () => {
     const res = await request(app).get('/api/health');
     expect(res.status).toBe(200);
-    expect(res.body.brand).toBe('EVERHAUS');
+    expect(res.body.brand).toBe('Passivhaus Micro Homes');
   });
 
   it('returns seeded modular homes catalogue and individual detail', async () => {
@@ -29,7 +29,7 @@ describe('EVERHAUS API Integration Suite', () => {
 
     const detailRes = await request(app).get('/api/homes/living-60');
     expect(detailRes.status).toBe(200);
-    expect(detailRes.body.home.name).toBe('EVERHAUS Living 60');
+    expect(detailRes.body.home.name).toBe('Passivhaus Micro Homes Living 60');
     expect(detailRes.body.floorPlans.length).toBeGreaterThanOrEqual(1);
   });
 
@@ -63,8 +63,8 @@ describe('EVERHAUS API Integration Suite', () => {
   it('enforces RBAC: demo customer accesses portal but is blocked from admin', async () => {
     const agent = request.agent(app);
     const loginRes = await agent.post('/api/auth/login').send({
-      email: 'claire.henderson@everhaus.example',
-      password: 'EverhausClient!2026',
+      email: 'claire.henderson@passivhausmicrohomes.example',
+      password: 'PassivhausClient!2026',
     });
     expect(loginRes.status).toBe(200);
 
@@ -79,7 +79,7 @@ describe('EVERHAUS API Integration Suite', () => {
   it('allows Super Admin login and analytics read', async () => {
     const agent = request.agent(app);
     const loginRes = await agent.post('/api/auth/login').send({
-      email: 'admin@everhaus.example',
+      email: 'admin@passivhausmicrohomes.example',
       password: 'ChangeMeNow!2026',
     });
     expect(loginRes.status).toBe(200);
@@ -93,7 +93,7 @@ describe('EVERHAUS API Integration Suite', () => {
     const res = await request(app).post('/api/public/enquiries').send({
       type: 'general',
       fullName: 'Automated Test Client',
-      email: 'test-client@everhaus.example',
+      email: 'test-client@passivhausmicrohomes.example',
       country: 'Denmark',
       message: 'Testing architectural enquiry flow.',
     });

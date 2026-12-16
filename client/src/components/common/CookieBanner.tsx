@@ -14,7 +14,7 @@ export const CookieBanner: React.FC = () => {
         Privacy & Preferences
       </p>
       <p className="text-xs leading-relaxed text-ivory/85 mb-4">
-        EVERHAUS uses essential authentication and preference cookies (language and currency).
+        Passivhaus Micro Homes uses essential authentication and preference cookies (language and currency).
         Read our{' '}
         <Link to="/cookie-policy" className="underline text-oak hover:text-ivory">
           Cookie Policy

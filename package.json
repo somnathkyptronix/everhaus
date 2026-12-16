@@ -1,8 +1,8 @@
 {
-  "name": "everhaus-platform",
+  "name": "passivhaus-micro-homes-platform",
   "version": "1.0.0",
   "private": true,
-  "description": "EVERHAUS — Premium Modular Homes Architecture & Digital Platform",
+  "description": "Passivhaus Micro Homes — Premium Modular Homes Architecture & Digital Platform",
   "scripts": {
     "dev": "concurrently -n API,WEB -c green,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "dev:server": "npm run dev --prefix server",

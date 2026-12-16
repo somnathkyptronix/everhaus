@@ -37,11 +37,11 @@ interface AppState {
   logout: () => Promise<void>;
 }
 
-const storedLocale = (localStorage.getItem('everhaus_locale') as LocaleCode) || 'en';
-const storedCurrency = (localStorage.getItem('everhaus_currency') as CurrencyCode) || 'GBP';
-const storedCompare = JSON.parse(localStorage.getItem('everhaus_compare') || '[]') as string[];
+const storedLocale = (localStorage.getItem('passivhaus_locale') as LocaleCode) || 'en';
+const storedCurrency = (localStorage.getItem('passivhaus_currency') as CurrencyCode) || 'GBP';
+const storedCompare = JSON.parse(localStorage.getItem('passivhaus_compare') || '[]') as string[];
 const storedConsent =
-  (localStorage.getItem('everhaus_cookie_consent') as 'pending' | 'accepted' | 'essential') ||
+  (localStorage.getItem('passivhaus_cookie_consent') as 'pending' | 'accepted' | 'essential') ||
   'pending';
 
 export const useAppStore = create<AppState>((set, get) => ({
@@ -60,7 +60,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   cookieConsent: storedConsent,
 
   setLocale: async (locale) => {
-    localStorage.setItem('everhaus_locale', locale);
+    localStorage.setItem('passivhaus_locale', locale);
     set({ locale });
     try {
       const res = await apiRequest<{ translations: { key: string; value: string }[] }>(
@@ -75,7 +75,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   setCurrency: (currency) => {
-    localStorage.setItem('everhaus_currency', currency);
+    localStorage.setItem('passivhaus_currency', currency);
     set({ currency });
   },
 
@@ -93,17 +93,17 @@ export const useAppStore = create<AppState>((set, get) => ({
     } else {
       next = [...current.slice(1), slug];
     }
-    localStorage.setItem('everhaus_compare', JSON.stringify(next));
+    localStorage.setItem('passivhaus_compare', JSON.stringify(next));
     set({ compareSlugs: next });
   },
 
   clearCompare: () => {
-    localStorage.setItem('everhaus_compare', '[]');
+    localStorage.setItem('passivhaus_compare', '[]');
     set({ compareSlugs: [] });
   },
 
   setCookieConsent: (status) => {
-    localStorage.setItem('everhaus_cookie_consent', status);
+    localStorage.setItem('passivhaus_cookie_consent', status);
     set({ cookieConsent: status });
   },
 

@@ -9,7 +9,7 @@ const PILLARS = [
   },
   {
     title: 'Responsible Timber Sourcing',
-    text: 'EVERHAUS prioritizes timber sourced from responsibly managed European and Nordic forestry supply chains where chain-of-custody documentation is requested per build specification.',
+    text: 'Passivhaus Micro Homes prioritizes timber sourced from responsibly managed European and Nordic forestry supply chains where chain-of-custody documentation is requested per build specification.',
   },
   {
     title: 'Reduced Site Disruption & Waste',
@@ -34,7 +34,7 @@ export const SustainabilityPage: React.FC = () => {
     <div className="pt-28 pb-24 bg-ivory min-h-screen">
       <SeoHead
         title="Sustainability — Environmental Design Approach"
-        description="Discover how EVERHAUS approaches responsible timber sourcing, reduced construction waste, flexible lifespans, and energy-conscious modular architecture."
+        description="Discover how Passivhaus Micro Homes approaches responsible timber sourcing, reduced construction waste, flexible lifespans, and energy-conscious modular architecture."
         canonicalPath="/sustainability"
       />
 
@@ -48,13 +48,13 @@ export const SustainabilityPage: React.FC = () => {
               Quiet Architecture That Respects Its Ground.
             </h1>
             <p className="text-sm md:text-base text-charcoal/75 leading-relaxed">
-              Sustainability at EVERHAUS begins with thoughtful restraint: building only the spatial footprint you genuinely need, detailing durable timber envelopes, and minimizing disturbance to natural landscapes.
+              Sustainability at Passivhaus Micro Homes begins with thoughtful restraint: building only the spatial footprint you genuinely need, detailing durable timber envelopes, and minimizing disturbance to natural landscapes.
             </p>
           </div>
           <div className="lg:col-span-6 aspect-[16/10] overflow-hidden border border-charcoal/15">
             <img
               src="/assets/images/studio-25.webp"
-              alt="EVERHAUS modular home sitting lightly among Nordic silver birch trees"
+              alt="Passivhaus Micro Homes modular home sitting lightly among Nordic silver birch trees"
               className="w-full h-full object-cover"
             />
           </div>

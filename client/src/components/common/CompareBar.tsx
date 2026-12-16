@@ -28,7 +28,7 @@ export const CompareBar: React.FC<CompareBarProps> = ({ allHomes }) => {
               key={h.slug}
               className="inline-flex items-center gap-2 bg-ivory/10 border border-ivory/20 px-3 py-1 text-xs"
             >
-              <span>{h.name.replace('EVERHAUS ', '')}</span>
+              <span>{h.name.replace('Passivhaus Micro Homes ', '')}</span>
               <button
                 type="button"
                 onClick={() => toggleCompareSlug(h.slug)}

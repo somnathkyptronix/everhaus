@@ -116,13 +116,13 @@ export const HomePage: React.FC = () => {
   return (
     <div className="bg-ivory text-charcoal">
       <SeoHead
-        title="EVERHAUS — Premium Scandinavian Modular Homes"
+        title="Passivhaus Micro Homes — Premium Scandinavian Modular Homes"
         description="Contemporary architecture, intelligent modular timber construction, and considered living. Designed for Life. Built for Tomorrow."
         canonicalPath="/"
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'Organization',
-          name: 'EVERHAUS',
+          name: 'Passivhaus Micro Homes',
           slogan: 'Designed for Life. Built for Tomorrow.',
         }}
       />
@@ -144,7 +144,7 @@ export const HomePage: React.FC = () => {
           ) : (
             <img
               src="/assets/images/background-poster.webp"
-              alt="EVERHAUS modular timber home architecture"
+              alt="Passivhaus Micro Homes modular timber home architecture"
               className="w-full h-full object-cover opacity-85"
             />
           )}
@@ -262,13 +262,13 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-6 space-y-8 gsap-reveal">
             <div>
               <p className="text-[11px] uppercase tracking-[0.24em] text-oak font-medium mb-4">
-                The EVERHAUS Philosophy
+                The Passivhaus Micro Homes Philosophy
               </p>
               <h2 className="font-heading text-3xl md:text-5xl font-light text-forest leading-[1.12] mb-6">
                 {t('intro.headline')}
               </h2>
               <p className="text-base md:text-lg text-charcoal/80 leading-relaxed">
-                EVERHAUS brings a more considered approach to modern living. Our modular home
+                Passivhaus Micro Homes brings a more considered approach to modern living. Our modular home
                 concept combines architectural design, efficient construction and flexible spaces
                 designed around the way people live.
               </p>
@@ -307,7 +307,7 @@ export const HomePage: React.FC = () => {
             <div ref={introImageRef} className="relative aspect-[4/3] bg-forest/10 overflow-hidden">
               <img
                 src="/assets/images/living-60.webp"
-                alt="EVERHAUS modular residence exterior in Nordic woodland clearing"
+                alt="Passivhaus Micro Homes modular residence exterior in Nordic woodland clearing"
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
@@ -325,7 +325,7 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 gsap-reveal">
             <div>
               <p className="text-[11px] uppercase tracking-[0.24em] text-oak mb-3">
-                The EVERHAUS Collection
+                The Passivhaus Micro Homes Collection
               </p>
               <h2 className="font-heading text-3xl md:text-5xl font-light text-ivory">
                 Find your perfect space.
@@ -427,7 +427,7 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-6 relative aspect-[4/3] overflow-hidden bg-forest/10 gsap-reveal">
             <img
               src="/assets/images/interior-living.webp"
-              alt="Minimalist Scandinavian oak interior in EVERHAUS modular home"
+              alt="Minimalist Scandinavian oak interior in Passivhaus Micro Homes modular home"
               loading="lazy"
               className="w-full h-full object-cover"
             />
@@ -592,7 +592,7 @@ export const HomePage: React.FC = () => {
             <div className="flex items-end justify-between mb-10">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.22em] text-oak mb-2">
-                  EVERHAUS Journal
+                  Passivhaus Micro Homes Journal
                 </p>
                 <h2 className="font-heading text-3xl font-light text-forest">
                   Insights &amp; Material Notes

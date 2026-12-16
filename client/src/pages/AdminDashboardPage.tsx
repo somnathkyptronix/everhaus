@@ -37,7 +37,7 @@ export const AdminDashboardPage: React.FC = () => {
   const [newBlogExcerpt, setNewBlogExcerpt] = useState('');
   const [newUserEmail, setNewUserEmail] = useState('');
   const [newUserName, setNewUserName] = useState('');
-  const [newUserPass, setNewUserPass] = useState('EverhausStaff!2026');
+  const [newUserPass, setNewUserPass] = useState('PassivhausStaff!2026');
   const [newUserRole, setNewUserRole] = useState('Sales Manager');
   const [transKey, setTransKey] = useState('hero.eyebrow');
   const [transLocale, setTransLocale] = useState('en');
@@ -226,7 +226,7 @@ export const AdminDashboardPage: React.FC = () => {
         <div className="bg-forest text-ivory p-6 md:p-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="text-[10px] uppercase tracking-[0.22em] text-oak">
-              EVERHAUS Admin Operations · {user?.roleName}
+              Passivhaus Micro Homes Admin Operations · {user?.roleName}
             </div>
             <h1 className="font-heading text-2xl md:text-3xl font-light">
               Studio &amp; Content Management
@@ -330,7 +330,7 @@ export const AdminDashboardPage: React.FC = () => {
                 required
                 value={newHomeName}
                 onChange={(e) => setNewHomeName(e.target.value)}
-                placeholder="New Model Name (e.g. EVERHAUS Studio 30)"
+                placeholder="New Model Name (e.g. Passivhaus Micro Homes Studio 30)"
                 className="border border-charcoal/20 px-3 py-2 text-xs flex-1 min-w-[220px]"
               />
               <input

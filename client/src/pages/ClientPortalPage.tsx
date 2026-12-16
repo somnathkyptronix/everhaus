@@ -235,7 +235,7 @@ export const ClientPortalPage: React.FC = () => {
         <div className="bg-forest text-ivory p-7 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <div className="text-[10px] uppercase tracking-[0.22em] text-oak mb-1">
-              EVERHAUS Client Workspace
+              Passivhaus Micro Homes Client Workspace
             </div>
             <h1 className="font-heading text-3xl font-light">
               Welcome, {user?.fullName}
@@ -693,7 +693,7 @@ export const ClientPortalPage: React.FC = () => {
                 <input
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
-                  placeholder="Write a message to your EVERHAUS project team..."
+                  placeholder="Write a message to your Passivhaus Micro Homes project team..."
                   className="flex-1 border border-charcoal/20 px-4 py-3 text-sm"
                 />
                 <button

@@ -70,7 +70,7 @@ const BlogPostSchema = new Schema<IBlogPost>(
     excerpt: { type: String, required: true },
     content: { type: String, required: true },
     coverImage: { type: String, required: true },
-    authorName: { type: String, default: 'EVERHAUS Architectural Editorial' },
+    authorName: { type: String, default: 'Passivhaus Micro Homes Architectural Editorial' },
     readingTimeMinutes: { type: Number, default: 5 },
     publishedAt: { type: Date, default: Date.now },
     status: { type: String, enum: ['published', 'draft'], default: 'published' },
@@ -177,7 +177,7 @@ export interface ISiteSettings extends Document {
 const SettingsSchema = new Schema<ISiteSettings>(
   {
     key: { type: String, unique: true, default: 'global' },
-    brandName: { type: String, default: 'EVERHAUS' },
+    brandName: { type: String, default: 'Passivhaus Micro Homes' },
     tagline: { type: String, default: 'Designed for Life. Built for Tomorrow.' },
     alternativeHeadline: {
       type: String,
@@ -196,7 +196,7 @@ const SettingsSchema = new Schema<ISiteSettings>(
       DKK: { type: Number, default: 8.8 },
     },
     seoDefaults: {
-      siteTitle: { type: String, default: 'EVERHAUS — Premium Modular Homes' },
+      siteTitle: { type: String, default: 'Passivhaus Micro Homes — Premium Modular Homes' },
       metaDescription: {
         type: String,
         default:
@@ -223,7 +223,7 @@ const SettingsSchema = new Schema<ISiteSettings>(
       introBody: {
         type: String,
         default:
-          'EVERHAUS brings a more considered approach to modern living. Our modular home concept combines architectural design, efficient construction and flexible spaces designed around the way people live.',
+          'Passivhaus Micro Homes brings a more considered approach to modern living. Our modular home concept combines architectural design, efficient construction and flexible spaces designed around the way people live.',
       },
     },
   },
