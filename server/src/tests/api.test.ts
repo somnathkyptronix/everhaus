@@ -16,10 +16,14 @@ describe('Passivhaus Micro Homes API Integration Suite', () => {
     await disconnectDatabase();
   });
 
-  it('returns health status', async () => {
+  it('returns health status and XML sitemap', async () => {
     const res = await request(app).get('/api/health');
     expect(res.status).toBe(200);
     expect(res.body.brand).toBe('Passivhaus Micro Homes');
+
+    const sitemapRes = await request(app).get('/sitemap.xml');
+    expect(sitemapRes.status).toBe(200);
+    expect(sitemapRes.text).toContain('<urlset');
   });
 
   it('returns seeded modular homes catalogue and individual detail', async () => {

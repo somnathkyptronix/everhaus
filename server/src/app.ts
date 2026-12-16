@@ -75,6 +75,15 @@ export function createApp() {
   app.use(express.urlencoded({ extended: true, limit: '2mb' }));
   app.use(cookieParser());
   app.use(sanitizeInputs);
+
+  // Rewrite top-level /sitemap.xml before /api middleware and routes
+  app.use((req, _res, next) => {
+    if (req.url === '/sitemap.xml') {
+      req.url = '/api/public/sitemap.xml';
+    }
+    next();
+  });
+
   app.use('/api', ensureDbReady, generalApiLimiter, csrfOriginCheck);
 
   app.use('/uploads', express.static(UPLOAD_DIR));
@@ -95,12 +104,6 @@ export function createApp() {
   app.use('/api/public', publicJourneyRoutes);
   app.use('/api/portal', portalRoutes);
   app.use('/api/admin', adminRoutes);
-
-  // Dynamic XML sitemap convenience alias
-  app.get('/sitemap.xml', ensureDbReady, (req, res, next) => {
-    req.url = '/api/public/sitemap.xml';
-    next();
-  });
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'API route not found' });
