@@ -1,14 +1,17 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   Check,
   Download,
+  RefreshCw,
   Save,
   Send,
 } from 'lucide-react';
 import { apiRequest } from '../services/api';
+import { FALLBACK_HOMES, FALLBACK_OPTIONS } from '../data/illustrativeCatalog';
 import { ConfigurationOption, HomeModel } from '../types';
 import { useAppStore } from '../stores/useAppStore';
 import { formatMoney } from '../utils/formatters';
@@ -34,6 +37,8 @@ export const ConfiguratorPage: React.FC = () => {
   const [homes, setHomes] = useState<HomeModel[]>([]);
   const [options, setOptions] = useState<ConfigurationOption[]>([]);
   const [loading, setLoading] = useState(true);
+  const [offlineNotice, setOfflineNotice] = useState<string | null>(null);
+  const [reloadTick, setReloadTick] = useState(0);
   const [step, setStep] = useState(1);
 
   const [selectedSlug, setSelectedSlug] = useState(searchParams.get('model') || 'living-60');
@@ -62,23 +67,44 @@ export const ConfiguratorPage: React.FC = () => {
 
   useEffect(() => {
     let active = true;
+    setLoading(true);
     apiRequest<{ homes: HomeModel[]; options: ConfigurationOption[] }>('/configurator/options')
       .then((res) => {
         if (!active) return;
-        setHomes(res.homes);
-        setOptions(res.options);
+        const loadedHomes = res.homes?.length ? res.homes : FALLBACK_HOMES;
+        const loadedOptions = res.options?.length ? res.options : FALLBACK_OPTIONS;
+        setHomes(loadedHomes);
+        setOptions(loadedOptions);
+        setOfflineNotice(
+          res.homes?.length
+            ? null
+            : 'Live database returned no published home models. Showing illustrative preview catalog.'
+        );
         const paramSlug = searchParams.get('model');
-        if (paramSlug && res.homes.some((h) => h.slug === paramSlug)) {
+        if (paramSlug && loadedHomes.some((h) => h.slug === paramSlug)) {
           setSelectedSlug(paramSlug);
-        } else if (res.homes[0] && !res.homes.some((h) => h.slug === selectedSlug)) {
-          setSelectedSlug(res.homes[0].slug);
+        } else if (loadedHomes[0] && !loadedHomes.some((h) => h.slug === selectedSlug)) {
+          setSelectedSlug(loadedHomes[0].slug);
+        }
+      })
+      .catch((err) => {
+        if (!active) return;
+        setHomes(FALLBACK_HOMES);
+        setOptions(FALLBACK_OPTIONS);
+        const msg = (err as Error).message || 'Live backend catalog unavailable';
+        setOfflineNotice(
+          `Backend catalog API could not be reached (${msg}). Showing interactive illustrative preview — saving or quoting requires database connectivity.`
+        );
+        const paramSlug = searchParams.get('model');
+        if (paramSlug && FALLBACK_HOMES.some((h) => h.slug === paramSlug)) {
+          setSelectedSlug(paramSlug);
         }
       })
       .finally(() => active && setLoading(false));
     return () => {
       active = false;
     };
-  }, [searchParams]);
+  }, [searchParams, reloadTick]);
 
   const currentHome = useMemo(
     () => homes.find((h) => h.slug === selectedSlug) || homes[0],
@@ -228,6 +254,26 @@ export const ConfiguratorPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Backend Connectivity Diagnostic Banner (only shown in offline fallback preview) */}
+      {offlineNotice && (
+        <div className="bg-amber-50 border-b border-amber-300/70 text-forest">
+          <div className="max-w-[1440px] mx-auto px-5 md:px-10 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2.5">
+              <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
+              <span>{offlineNotice}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setReloadTick((n) => n + 1)}
+              className="px-3 py-1.5 bg-forest text-ivory uppercase tracking-wider text-[11px] inline-flex items-center gap-1.5 hover:bg-oak hover:text-forest transition-colors"
+            >
+              <RefreshCw className="w-3 h-3" />
+              <span>Retry Live Connection</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Main Split Workspace */}
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">

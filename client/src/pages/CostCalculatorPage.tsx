@@ -58,17 +58,25 @@ export const CostCalculatorPage: React.FC = () => {
   const [customerName, setCustomerName] = useState(user?.fullName || '');
   const [customerEmail, setCustomerEmail] = useState(user?.email || '');
   const [quoteSent, setQuoteSent] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     apiRequest<{
       homes: HomeModel[];
       options: ConfigurationOption[];
       pricingRules: PricingRule[];
-    }>('/calculator/options').then((res) => {
-      setHomes(res.homes);
-      setOptions(res.options);
-      setRules(res.pricingRules);
-    });
+    }>('/calculator/options')
+      .then((res) => {
+        setHomes(res.homes);
+        setOptions(res.options);
+        setRules(res.pricingRules);
+        setLoadError(null);
+      })
+      .catch((err) => {
+        setLoadError(
+          (err as Error).message || 'Could not load calculator pricing options from backend.'
+        );
+      });
   }, []);
 
   const payload = useMemo(
@@ -202,6 +210,12 @@ export const CostCalculatorPage: React.FC = () => {
             ))}
           </div>
         </div>
+
+        {loadError && (
+          <div className="mt-6 p-4 bg-amber-50 border border-amber-300/70 text-xs text-forest">
+            Unable to load live regional pricing from `/api/calculator/options` ({loadError}). Check backend &amp; database connectivity and refresh.
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-10 items-start">
           {/* Left Inputs */}

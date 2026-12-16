@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Component, ErrorInfo, ReactNode, Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import { Navbar } from './components/layout/Navbar';
@@ -90,6 +90,40 @@ const RouteFallback = () => (
   </div>
 );
 
+class RouteErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean; message: string }
+> {
+  state = { hasError: false, message: '' };
+
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, message: error.message || 'Unexpected rendering error' };
+  }
+
+  componentDidCatch(_error: Error, _info: ErrorInfo) {}
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen bg-ivory flex items-center justify-center px-6 text-center">
+          <div className="max-w-md space-y-4 bg-pure border border-charcoal/15 p-8">
+            <h1 className="font-heading text-2xl text-forest">Unable to Display View</h1>
+            <p className="text-xs text-charcoal/70 leading-relaxed">{this.state.message}</p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-5 py-2.5 bg-forest text-ivory text-xs uppercase tracking-wider hover:bg-oak hover:text-forest transition-colors"
+            >
+              Reload Page
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export const App: React.FC = () => {
   const { bootstrap, checkAuth } = useAppStore();
 
@@ -128,8 +162,9 @@ export const App: React.FC = () => {
       <CustomCursor />
       <Navbar />
       <main className="min-h-screen">
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
+        <RouteErrorBoundary>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/homes" element={<HomesPage />} />
             <Route path="/homes/:slug" element={<HomeDetailPage />} />
@@ -157,8 +192,9 @@ export const App: React.FC = () => {
             <Route path="/cookie-policy" element={<LegalPage mode="cookies" />} />
             <Route path="/terms" element={<LegalPage mode="terms" />} />
             <Route path="*" element={<HomePage />} />
-          </Routes>
-        </Suspense>
+            </Routes>
+          </Suspense>
+        </RouteErrorBoundary>
       </main>
       <Footer />
       <CookieBanner />

@@ -23,6 +23,7 @@ export const ProjectsPage: React.FC = () => {
     const q = category !== 'All' ? `?category=${encodeURIComponent(category)}` : '';
     apiRequest<{ projects: PortfolioProject[] }>(`/public/portfolio${q}`)
       .then((res) => setProjects(res.projects))
+      .catch(() => setProjects([]))
       .finally(() => setLoading(false));
   }, [category]);
 

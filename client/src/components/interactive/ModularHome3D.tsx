@@ -1,6 +1,12 @@
-import React, { Suspense, useMemo, useRef, useState } from 'react';
+import React, { Component, ErrorInfo, ReactNode, Suspense, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { ContactShadows, Environment, OrbitControls, PerspectiveCamera } from '@react-three/drei';
+import {
+  ContactShadows,
+  Environment,
+  Lightformer,
+  OrbitControls,
+  PerspectiveCamera,
+} from '@react-three/drei';
 import * as THREE from 'three';
 import { Eye, Maximize2, Minimize2, Moon, RotateCcw, Sun, ZoomIn, ZoomOut } from 'lucide-react';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
@@ -243,6 +249,28 @@ const ArchitecturalVolume: React.FC<ArchitecturalMeshProps> = ({
   );
 };
 
+interface CanvasErrorBoundaryProps {
+  onError: () => void;
+  children: ReactNode;
+}
+
+class CanvasErrorBoundary extends Component<CanvasErrorBoundaryProps, { hasError: boolean }> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  componentDidCatch(_err: Error, _info: ErrorInfo) {
+    this.props.onError();
+  }
+
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
 export const ModularHome3D: React.FC<ModularHome3DProps> = ({
   homeName,
   dimensions,
@@ -291,7 +319,9 @@ export const ModularHome3D: React.FC<ModularHome3DProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-full min-h-[420px] lg:min-h-[600px] bg-[#E8E3D9] border border-charcoal/15 overflow-hidden select-none"
+      className={`relative bg-[#E8E3D9] overflow-hidden select-none ${
+        isFullscreen ? 'w-screen h-screen' : 'w-full h-[460px] lg:h-[620px] border border-charcoal/15'
+      }`}
     >
       {/* Top Left Architectural Label */}
       <div className="absolute top-4 left-4 z-20 flex flex-wrap items-center gap-2 pointer-events-none">
@@ -401,62 +431,97 @@ export const ModularHome3D: React.FC<ModularHome3DProps> = ({
           </div>
         </div>
       ) : (
-        <Canvas shadows dpr={[1, 2]} className="w-full h-full">
-          <color attach="background" args={[nightMode ? '#141D18' : '#ECE8DF']} />
-          <fog attach="fog" args={[nightMode ? '#141D18' : '#ECE8DF', 22, 58]} />
+        <CanvasErrorBoundary onError={() => setUseImageFallback(true)}>
+          <Canvas shadows dpr={[1, 2]} className="w-full h-full">
+            <color attach="background" args={[nightMode ? '#141D18' : '#ECE8DF']} />
+            <fog attach="fog" args={[nightMode ? '#141D18' : '#ECE8DF', 22, 58]} />
 
-          <PerspectiveCamera
-            makeDefault
-            position={interiorView ? [0, 1.9, 1.4] : [13.5, 7.2, 14.5]}
-            fov={interiorView ? 58 : 38}
-          />
-
-          <ambientLight intensity={nightMode ? 0.35 : 0.72} />
-          <directionalLight
-            position={[12, 18, 10]}
-            intensity={nightMode ? 0.55 : 1.55}
-            castShadow
-            shadow-mapSize={[1024, 1024]}
-            color={nightMode ? '#9BB3D4' : '#FFF7E9'}
-          />
-
-          <Suspense fallback={null}>
-            <ArchitecturalVolume
-              dimensions={dimensions}
-              exteriorFinishCode={exteriorFinishCode}
-              roofDesignCode={roofDesignCode}
-              windowsCode={windowsCode}
-              interiorPackageCode={interiorPackageCode}
-              additionalFeatures={additionalFeatures}
-              nightMode={nightMode}
-              autoRotate={autoRotate && !interiorView}
+            <PerspectiveCamera
+              makeDefault
+              position={interiorView ? [0, 1.9, 1.4] : [13.5, 7.2, 14.5]}
+              fov={interiorView ? 58 : 38}
             />
-            <ContactShadows
-              position={[0, 0.01, 0]}
-              opacity={0.42}
-              scale={34}
-              blur={2.1}
-              far={8}
+
+            <ambientLight intensity={nightMode ? 0.45 : 0.78} />
+            <hemisphereLight
+              args={[
+                nightMode ? '#52688A' : '#F8F5EE',
+                nightMode ? '#1B2820' : '#C8C1B4',
+                nightMode ? 0.45 : 0.65,
+              ]}
             />
-            <Environment preset={nightMode ? 'night' : 'park'} />
-          </Suspense>
+            <directionalLight
+              position={[12, 18, 10]}
+              intensity={nightMode ? 0.65 : 1.55}
+              castShadow
+              shadow-mapSize={[1024, 1024]}
+              color={nightMode ? '#9BB3D4' : '#FFF7E9'}
+            />
 
-          {/* Architectural Nordic Ground Meadow */}
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
-            <planeGeometry args={[120, 120]} />
-            <meshStandardMaterial color={nightMode ? '#18241C' : '#D5D1C5'} roughness={1} />
-          </mesh>
+            <Suspense fallback={null}>
+              <ArchitecturalVolume
+                dimensions={dimensions}
+                exteriorFinishCode={exteriorFinishCode}
+                roofDesignCode={roofDesignCode}
+                windowsCode={windowsCode}
+                interiorPackageCode={interiorPackageCode}
+                additionalFeatures={additionalFeatures}
+                nightMode={nightMode}
+                autoRotate={autoRotate && !interiorView}
+              />
+              <ContactShadows
+                position={[0, 0.01, 0]}
+                opacity={0.42}
+                scale={34}
+                blur={2.1}
+                far={8}
+              />
+              {/* Procedural IBL avoids external HDRI CDN requests in restricted/offline builds */}
+              <Environment resolution={256} frames={1}>
+                <Lightformer
+                  form="rect"
+                  intensity={nightMode ? 0.8 : 2.2}
+                  color={nightMode ? '#7B95BD' : '#FFF9F0'}
+                  position={[0, 10, 0]}
+                  rotation={[Math.PI / 2, 0, 0]}
+                  scale={[24, 24, 1]}
+                />
+                <Lightformer
+                  form="rect"
+                  intensity={nightMode ? 0.45 : 1.4}
+                  color={nightMode ? '#33485E' : '#DCE4E7'}
+                  position={[-12, 4, 8]}
+                  rotation={[0, Math.PI / 2, 0]}
+                  scale={[18, 8, 1]}
+                />
+                <Lightformer
+                  form="rect"
+                  intensity={nightMode ? 0.4 : 1.1}
+                  color="#EFE7D8"
+                  position={[12, 3, -6]}
+                  rotation={[0, -Math.PI / 2, 0]}
+                  scale={[18, 8, 1]}
+                />
+              </Environment>
+            </Suspense>
 
-          <OrbitControls
-            ref={controlsRef}
-            target={interiorView ? [0, 1.6, -2.5] : [0, 1.6, 0]}
-            enableDamping
-            dampingFactor={0.08}
-            minDistance={interiorView ? 0.5 : 6}
-            maxDistance={32}
-            maxPolarAngle={Math.PI / 2 - 0.04}
-          />
-        </Canvas>
+            {/* Architectural Nordic Ground Meadow */}
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
+              <planeGeometry args={[120, 120]} />
+              <meshStandardMaterial color={nightMode ? '#18241C' : '#D5D1C5'} roughness={1} />
+            </mesh>
+
+            <OrbitControls
+              ref={controlsRef}
+              target={interiorView ? [0, 1.6, -2.5] : [0, 1.6, 0]}
+              enableDamping
+              dampingFactor={0.08}
+              minDistance={interiorView ? 0.5 : 6}
+              maxDistance={32}
+              maxPolarAngle={Math.PI / 2 - 0.04}
+            />
+          </Canvas>
+        </CanvasErrorBoundary>
       )}
     </div>
   );
