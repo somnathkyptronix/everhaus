@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
-import rateLimit from 'express-rate-limit';
+import * as rateLimitModule from 'express-rate-limit';
+import type { Options as RateLimitOptions, RateLimitRequestHandler } from 'express-rate-limit';
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
@@ -101,6 +102,12 @@ export function csrfOriginCheck(req: Request, res: Response, next: NextFunction)
   }
   next();
 }
+
+type RateLimitFn = (options?: Partial<RateLimitOptions>) => RateLimitRequestHandler;
+const rateLimit: RateLimitFn =
+  typeof (rateLimitModule as unknown as { default?: unknown }).default === 'function'
+    ? (rateLimitModule as unknown as { default: RateLimitFn }).default
+    : (rateLimitModule as unknown as RateLimitFn);
 
 export const generalApiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
